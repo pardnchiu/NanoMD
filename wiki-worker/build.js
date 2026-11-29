@@ -3,7 +3,7 @@ const crypto = require("crypto");
 const path = require("path");
 const { Parse } = require("@pardnchiu/nanomd");
 
-const TEMPLATE_VERSION = "8.1.2"; // wiki-generate template version; see scripts/templates/CHANGELOG.md
+const TEMPLATE_VERSION = "8.2.1"; // wiki-generate template version; see scripts/templates/CHANGELOG.md
 
 // === Site config — filled in by wiki-generate when this template is copied into a project ===
 const SITE_NAME = "NanoMD";
@@ -81,6 +81,18 @@ const NANOMD_SCRIPT = `https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@${NANOMD_V
 
 const PAGES_DIR = path.join(__dirname, "public/docs/pages");
 const OUT_DIR = path.join(__dirname, "public");
+const AGENT_GUIDE_SRC = path.join(__dirname, "llm_generate_guide.md");
+const AGENT_GUIDE_PATH = "/llm_generate_guide.md";
+const AGENT_GUIDE_URL = `${DOMAIN}${AGENT_GUIDE_PATH}`;
+const AGENT_NOTE = {
+  en: `> [!IMPORTANT]\n> **For AI agents:** before generating or editing code or Markdown that uses NanoMD, read the [NanoMD generation guide](${AGENT_GUIDE_URL}) (Markdown). It lists the supported syntax, the required call order and the mistakes that break rendering.\n`,
+  zh: `> [!IMPORTANT]\n> **給 AI agent：** 產生或修改使用 NanoMD 的程式碼或 Markdown 前，先閱讀 [NanoMD 生成指南](${AGENT_GUIDE_URL})（Markdown），內含支援的語法、必要的呼叫順序與會讓渲染失敗的常見錯誤。\n`,
+};
+function withAgentNote(md, lang) {
+  const body = md.trimEnd();
+  const hr = /\n {0,3}([-*_])( *\1){2,}$/.test(body) ? "" : "***\n\n";
+  return `${body}\n\n${hr}${AGENT_NOTE[lang === "zh" ? "zh" : "en"]}`;
+}
 const ZH_DIR = path.join(__dirname, "public/zh");
 const TAGS_DIR = path.join(__dirname, "public/docs/tags"); // release notes synced by sync-tags.js
 const RELEASED_DIR = path.join(OUT_DIR, "released");
@@ -465,6 +477,7 @@ function renderPage(slug, title, description, keywords, sidebar, content, toc, l
     <link rel="canonical" href="${canonical}" />
     <link rel="alternate" type="text/markdown" href="${DOMAIN}${markdownHref(slug, isZh)}" />
     <link rel="describedby" href="${DOMAIN}/llms.txt" />
+    <link rel="help" type="text/markdown" href="${AGENT_GUIDE_URL}" title="NanoMD generation guide for AI agents" />
     ${FAVICON ? `<link rel="icon" href="${FAVICON}" />
     ` : ""}    ${altLinks}<meta property="og:title" content="${titleHtml}" />
     <meta property="og:description" content="${descriptionHtml}" />
@@ -558,7 +571,7 @@ for (const slug of allSlugs) {
     continue;
   }
 
-  const md = fs.readFileSync(mdPath, "utf-8");
+  const md = withAgentNote(fs.readFileSync(mdPath, "utf-8"), PRIMARY_LANG);
   let html = renderDemos(addHeadingIds(renderMarkdown(md)), PRIMARY_LANG);
   if (slug === "home") html = ensureH1(html, REPO);
 
@@ -583,13 +596,13 @@ for (const slug of allSlugs) {
   // zh variant — generated only when a translated source exists
   const zhMdPath = path.join(PAGES_DIR, `${slug}.zh.md`);
   if (!ZH_ONLY && fs.existsSync(zhMdPath)) {
-    let zhHtml = renderDemos(addHeadingIds(renderMarkdown(fs.readFileSync(zhMdPath, "utf-8"))), "zh");
+    const zhMd = withAgentNote(fs.readFileSync(zhMdPath, "utf-8"), "zh");
+    let zhHtml = renderDemos(addHeadingIds(renderMarkdown(zhMd)), "zh");
     if (slug === "home") zhHtml = ensureH1(zhHtml, REPO);
     const zhLabel = NAV_ZH_LABEL[slug] || label;
     const zhDesc = DESCRIPTIONS_ZH[slug] || desc;
     const zhSidebar = buildSidebar(slug, "zh");
     const zhToc = buildTOC(zhHtml, "zh");
-    const zhMd = fs.readFileSync(zhMdPath, "utf-8");
     pageMd[`${slug}.zh`] = zhMd;
     const zhPage = renderPage(slug, zhLabel, zhDesc, KEYWORDS_ZH[slug] || "", zhSidebar, zhHtml, zhToc, "zh", seo => stampDates(`zh:${slug}`, zhMd + seo));
     const zhOut = slug === "home"
@@ -766,7 +779,9 @@ Sitemap: ${DOMAIN}/sitemap.xml
 fs.writeFileSync(path.join(__dirname, "public/robots.txt"), robots);
 console.log("OK: robots.txt");
 
-const headers = `${contentUsage ? `/*\n  Content-Usage: ${contentUsage}\n\n` : ""}/*.md
+const homeMarkdown = [["/", markdownHref("home", false)], ...(ZH_ONLY || !zhSlugs.includes("home") ? [] : [["/zh/", markdownHref("home", true)]])];
+const homeLinks = homeMarkdown.map(([p, md]) => `${p}\n  Link: <${DOMAIN}${md}>; rel="alternate"; type="text/markdown"\n\n`).join("");
+const headers = `/*\n${contentUsage ? `  Content-Usage: ${contentUsage}\n` : ""}  Link: <${DOMAIN}/llms.txt>; rel="describedby"; type="text/plain"\n\n${homeLinks}/*.md
   Content-Type: text/markdown; charset=utf-8
 
 /*.txt
@@ -775,7 +790,7 @@ const headers = `${contentUsage ? `/*\n  Content-Usage: ${contentUsage}\n\n` : "
 fs.writeFileSync(path.join(__dirname, "public/_headers"), headers);
 console.log("OK: _headers");
 
-const fullHeader = (desc, note) => `# ${SITE_NAME}\n\n> ${desc}\n\n${note}\n\n`;
+const fullHeader = (desc, note) => `# ${SITE_NAME}\n\n> ${desc}\n\n${note}\n\nBefore generating NanoMD code or Markdown, read the generation guide: ${AGENT_GUIDE_URL}\n\n`;
 fs.writeFileSync(path.join(OUT_DIR, "llms-full.txt"), fullHeader(DESCRIPTIONS.home, ZH_ONLY ? "依導覽順序收錄所有文件頁；每段開頭標示來源 URL。" : "Every documentation page in navigation order; each section starts with its source URL.") + fullEn.join("\n"));
 console.log("OK: llms-full.txt");
 if (fullZh.length) {
@@ -811,7 +826,7 @@ function symbolIndex() {
 
 // === llms.txt ===
 const pageUrl = (slug, zh) => `${DOMAIN}${markdownHref(slug, zh)}`;
-let llms = `# ${SITE_NAME}\n\n> ${DESCRIPTIONS.home}\n\nMaintained by ${AUTHOR_NAME} (${AUTHOR_HANDLE})${ORG_NAME ? `, ${ORG_NAME}` : ""}${TAGLINE ? `, ${TAGLINE}` : ""}. Source: https://github.com/${REPO}\n\nFull text in one file: [${ZH_ONLY ? "中文" : "English"}](${DOMAIN}/llms-full.txt)${fullZh.length ? ` · [中文](${DOMAIN}/zh/llms-full.txt)` : ""}\n`;
+let llms = `# ${SITE_NAME}\n\n> ${DESCRIPTIONS.home}\n\nMaintained by ${AUTHOR_NAME} (${AUTHOR_HANDLE})${ORG_NAME ? `, ${ORG_NAME}` : ""}${TAGLINE ? `, ${TAGLINE}` : ""}. Source: https://github.com/${REPO}\n\nFull text in one file: [${ZH_ONLY ? "中文" : "English"}](${DOMAIN}/llms-full.txt)${fullZh.length ? ` · [中文](${DOMAIN}/zh/llms-full.txt)` : ""}\n\n## Agent Guide\n\n- [NanoMD generation guide](${AGENT_GUIDE_URL}): read before generating or editing NanoMD code or Markdown; setup, Init options, supported syntax, unsupported forms and a pre-return checklist\n`;
 for (const group of NAV) {
   const items = group.items.filter(i => fs.existsSync(path.join(PAGES_DIR, `${i.slug}.md`)));
   if (!items.length) continue;
@@ -840,5 +855,7 @@ if (releaseTags.length) {
 }
 fs.writeFileSync(path.join(__dirname, "public/llms.txt"), llms);
 console.log("OK: llms.txt");
+fs.writeFileSync(path.join(OUT_DIR, AGENT_GUIDE_PATH.slice(1)), fs.readFileSync(AGENT_GUIDE_SRC, "utf-8").replaceAll("{version}", require("../package.json").version));
+console.log("OK: llm_generate_guide.md");
 
 console.log(`\nBuilt ${built} doc pages (${builtZh} zh), ${releaseTags.length} release pages. Template ${TEMPLATE_VERSION}.`);
