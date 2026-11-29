@@ -37,7 +37,7 @@ graph LR
 | Data separate from rendering | `Parse()` returns only a node tree, and `json()` copies it out as plain data for renderers beyond the web |
 | Single pass per line | Each line is classified once, so time grows linearly with document size |
 | Escape at output | The AST keeps the original text; `html()` escapes text and attributes |
-| No automatic dependencies | Mermaid, KaTeX, Chart.js and prettify load only when enabled in `Init()` |
+| No automatic dependencies | Mermaid, KaTeX, Chart.js and highlight.js load only when enabled in `Init()` |
 | Fall back to code | Blocks keep showing as plain code when a dependency is missing or the syntax is invalid |
 
 See [doc/architecture.md](https://github.com/pardnchiu/NanoMD/blob/main/doc/architecture.md) for the full module diagrams and [Parsing Pipeline](/parsing-pipeline) for the parse order.

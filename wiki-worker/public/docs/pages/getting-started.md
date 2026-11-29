@@ -8,14 +8,14 @@ This page installs NanoMD and renders a first piece of Markdown to HTML in the b
 |---|---|
 | Browser | ES2022, RegExp lookbehind and `\p{L}`: Chrome, Edge, Firefox, Safari 16.4+ |
 | Node.js | 22 or higher (for ESM or `require()`) |
-| Network | Access to `cdn.jsdelivr.net` when Mermaid, KaTeX, Chart.js or code-prettify is enabled; see [Dependencies and Refresh](/runtime-dependencies) |
+| Network | Access to `cdn.jsdelivr.net` when Mermaid, KaTeX, Chart.js or highlight.js is enabled; see [Dependencies and Refresh](/runtime-dependencies) |
 
 ## Installation
 
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.6/dist/parser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.15/dist/parser.js"></script>
 ```
 
 The script exposes a global `MDParser` and inserts `parser.css` from the same directory into `<head>`.

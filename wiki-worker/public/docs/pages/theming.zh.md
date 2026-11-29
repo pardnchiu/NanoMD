@@ -1,6 +1,6 @@
 # 樣式主題
 
-NanoMD 的樣式都限定在 `.nanomd` 容器內；本頁說明樣式如何載入、深色模式屬性與可覆寫的 CSS 變數。
+NanoMD 的樣式都限定在 `.nanomd` 容器內；本頁說明樣式如何載入、深色模式屬性、固定字級與可覆寫的 CSS 變數。
 
 ## 載入方式
 
@@ -64,5 +64,35 @@ NanoMD 的樣式都限定在 `.nanomd` 容器內；本頁說明樣式如何載�
   const out = document.getElementById("out");
   out.innerHTML = MDParser.Parse("> [!TIP]\n> Dark mode with a custom [accent](https://nanomd.pardn.io) and ==mark==.").html();
   addEventListener("load", () => console.log(getComputedStyle(out.querySelector(".md-link")).color));
+</script>
+```
+
+## 字級
+
+區塊元素使用固定的 `rem` 字級，不論宿主頁面或 `.nanomd` 容器設定多大的字都不變；段落與行內格式則跟隨容器：
+
+| 元素 | 字級 |
+|---|---|
+| 標題 `md-h1` 至 `md-h6` | `1.75rem`、`1.5rem`、`1.25rem`、`1.125rem`、`1rem`、`0.875rem` |
+| 清單、清單項目、引言、提示框與提示框標題 | `1rem` |
+| 表格儲存格 `th`、`td` 與註腳區 `md-footnotes` | `0.875rem` |
+| 行內程式碼 | `0.875rem`；表格內為 `0.75rem` |
+| 程式碼區塊、檔名標籤與複製按鈕 | `0.75rem` |
+| 段落 `md-line` | 沿用 `.nanomd` 的字級 |
+| `del`、`b`、`strong`、`i`、`em`、`mark` | 繼承父層 |
+| `sub`、`sup` | `smaller`，相對於父層 |
+
+下方容器設定 `font-size:20px`；段落、粗體與 `sub` 跟著變大，清單、引言、表格與註腳維持固定字級。
+
+```demo
+<div id="out" class="nanomd" style="font-size:20px"></div>
+<script>
+  const out = document.getElementById("out");
+  out.innerHTML = MDParser.Parse("Paragraph with **bold** and H~2~O[^1]\n\n- List item\n\n> Quote\n\n| A |\n|---|\n| cell |\n\n[^1]: Footnote").html();
+  addEventListener("load", () => {
+    for (const sel of [".md-line", ".md-bold", "sub", ".md-list li", ".md-quote", ".md-table td", ".md-footnotes"]) {
+      console.log(sel, getComputedStyle(out.querySelector(sel)).fontSize);
+    }
+  });
 </script>
 ```

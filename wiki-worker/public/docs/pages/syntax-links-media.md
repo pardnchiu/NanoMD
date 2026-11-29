@@ -1,6 +1,6 @@
 # Links and Media
 
-This page covers inline, reference and relative links, bare URLs, image sizing, videos, and YouTube or Vimeo embeds.
+This page covers inline, reference and relative links, bare URLs and autolinks, image sizing, videos, and YouTube or Vimeo embeds.
 
 ## Links
 
@@ -12,6 +12,7 @@ This page covers inline, reference and relative links, bare URLs, image sizing, 
 | `[text](./a.md)`, `[text](../b.md)`, `[text](/c)`, `[text](#anchor)` | Relative paths and anchors |
 | `[mail](mailto:a@example.com)`, `[call](tel:+886912345678)` | `mailto:` and `tel:` links open in the same page, without `target="_blank"`; also works in reference definitions |
 | `https://example.com` | Bare URLs become links; trailing punctuation stays in the text |
+| `<https://example.com>` | Autolink; the angle brackets are part of the syntax and are not rendered (since v2.0.12) |
 | `[text][ref]` with `[ref]: https://example.com "title"` | Reference link; `ref` is case-insensitive and the definition line is not output |
 
 URLs with other schemes (such as `javascript:` or `ftp:`) are not linked and stay as plain text. The scheme must be lowercase (`MAILTO:` stays text), and a bare `mailto:` address is not linked.
@@ -35,12 +36,14 @@ When a link points to YouTube (`youtube.com/watch?v=`, `youtu.be/`, `/embed/`) o
 
 ### Links
 
-Inline links, bare URLs, styles wrapping URLs, relative paths and titles.
+Inline links, bare URLs, autolinks, styles wrapping URLs, relative paths and titles.
 
 ```demo
 <div id="out" class="nanomd"></div>
 <script type="text/markdown" id="md">
 Links: [NanoMD](https://nanomd.pardn.io), bare URL https://github.com/pardnchiu/NanoMD.
+
+Autolinks: <https://nanomd.pardn.io>, <https://github.com/pardnchiu/NanoMD>
 
 Styles around bare URLs: **https://nanomd.pardn.io**, ~~https://github.com~~, *https://nanomd.pardn.io*, _https://github.com_
 

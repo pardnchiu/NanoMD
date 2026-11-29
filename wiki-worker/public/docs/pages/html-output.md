@@ -21,7 +21,7 @@ container.innerHTML = html;
 | Line breaks inside raw HTML | `<br class="md-br">` (since v2.0.11) |
 | Bold | `<span class="md-bold">`; other inline styles use `<em>`, `<del>`, `<mark>`, `<sub>`, `<sup>` |
 | Blockquote / alert | `<blockquote class="md-quote">`; alerts add `md-alert md-alert-{tag}` and `md-alert-title` |
-| Lists | `<ul class="md-list">` / `<ol class="md-list">`; task items are `<li class="md-task">` |
+| Lists | `<ul class="md-list">` / `<ol class="md-list">`, with `start="N"` when an ordered list does not start at 1; task items are `<li class="md-task">` |
 | Tables | `<div class="md-table-wrap"><table class="md-table">`; the table sizes to its content and scrolls inside the wrapper when wider |
 | Code blocks | `<pre class="prettyprint" name="{lang}">`, one `<li>` per line, with a `<button class="copy">` |
 | mermaid / math / chartjs | `md-mermaid` / `md-latex` / `md-chart` wrappers holding a fallback code block |

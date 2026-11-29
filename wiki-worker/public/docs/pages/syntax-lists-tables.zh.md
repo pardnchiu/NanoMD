@@ -8,6 +8,7 @@
 |---|---|
 | `- 項目`、`* 項目` | `<ul class="md-list">` |
 | `1. 項目` | `<ol class="md-list">` |
+| `3. 項目` | `<ol class="md-list" start="3">`；第一個項目的數字決定起始編號（v2.0.12 起） |
 | `- [ ] 待辦`、`- [x] 完成`、`- [X] 完成` | `<li class="md-task">` 加停用的勾選框 |
 | 比上一層多縮排 | 巢狀清單；符號依層級切換：`ul` 依序為 disc、circle、square、`+`、`-`、`>`，`ol` 依序為 decimal、upper-alpha、lower-alpha、upper-roman、lower-roman、`>` |
 | 項目下一行縮排的內容 | 屬於同一項目，可放任何區塊 |
@@ -34,7 +35,7 @@
 
 ### 清單
 
-巢狀無序清單、有序清單與任務清單。
+巢狀無序清單、有序清單、從 3 開始的有序清單與任務清單。
 
 ```demo
 <div id="out" class="nanomd"></div>
@@ -46,6 +47,11 @@
 
 1. First
 2. Second
+
+A list starting at three:
+
+3. Third
+4. Fourth
 
 - [ ] Todo
 - [x] Done

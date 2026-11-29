@@ -1,6 +1,6 @@
 # 依賴與渲染
 
-`Init()` 按需載入 Mermaid、KaTeX、Chart.js、code-prettify，`Refresh()` 在頁面上的容器內渲染它們；本頁說明兩者的分工與退回行為。
+`Init()` 按需載入 Mermaid、KaTeX、Chart.js、highlight.js，`Refresh()` 在頁面上的容器內渲染它們；本頁說明兩者的分工與退回行為。
 
 ## Init
 
@@ -14,10 +14,10 @@ MDParser.Init({ enable: { mermaid: true, latex: true, highlight: true, chartjs: 
 |---|---|---|
 | `mermaid` | Mermaid 11.4.1 | ` ```mermaid ` |
 | `latex` | KaTeX 0.16.11（JS＋CSS） | ` ```math `、`$...$` |
-| `highlight` | code-prettify | 程式碼區塊上色 |
+| `highlight` | highlight.js 11.12.0（v2.0.13 前為 code-prettify） | highlight.js 認得語言的程式碼區塊 |
 | `chartjs` | Chart.js 4.5.1 | ` ```chartjs ` |
 
-第二個參數可覆寫任一網址（`mermaidjs`、`katexjs`、`katexcss`、`googleprettifyjs`、`chartjs`），未指定者沿用 `DEFAULT_ENDPOINT`。同一網址只會插入一次；載入失敗時 Promise 以 `[Unavailable] <url>: failed to load` reject。Node.js 中 `Init()` 只設定選項，不載入任何依賴。
+第二個參數可覆寫任一網址（`mermaidjs`、`katexjs`、`katexcss`、`highlightjs`、`chartjs`），未指定者沿用 `DEFAULT_ENDPOINT`。同一網址只會插入一次；載入失敗時 Promise 以 `[Unavailable] <url>: failed to load` reject。Node.js 中 `Init()` 只設定選項，不載入任何依賴。
 
 ## Refresh
 
@@ -29,7 +29,7 @@ MDParser.Init({ enable: { mermaid: true, latex: true, highlight: true, chartjs: 
 | 檔案連結 | 綁定點擊，呼叫 `fileEndpoint`，見 [檔案連結](/zh/file-links) |
 | Chart.js | 依 `data-chart` 畫圖；先清除已離開頁面的舊圖表 |
 | KaTeX | 區塊與行內數學式 |
-| code-prettify | 為程式碼區塊上色 |
+| highlight.js | 為 highlight.js 認得語言標籤的程式碼區塊上色；未標語言者不上色 |
 | Mermaid | 先檢查語法，再產生 SVG |
 
 容器必須已經放進頁面；尚未放進頁面時不處理，並記錄 `[Invalid] container: not attached to the document`。

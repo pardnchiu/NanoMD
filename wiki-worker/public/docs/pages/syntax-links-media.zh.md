@@ -1,6 +1,6 @@
 # 連結與媒體
 
-本頁涵蓋行內、參照式與相對路徑連結、裸網址、圖片尺寸、影片與 YouTube／Vimeo 內嵌。
+本頁涵蓋行內、參照式與相對路徑連結、裸網址與自動連結、圖片尺寸、影片與 YouTube／Vimeo 內嵌。
 
 ## 連結
 
@@ -12,6 +12,7 @@
 | `[文字](./a.md)`、`[文字](../b.md)`、`[文字](/c)`、`[文字](#anchor)` | 相對路徑與錨點 |
 | `[mail](mailto:a@example.com)`、`[call](tel:+886912345678)` | `mailto:` 與 `tel:` 連結在同一頁開啟，不加 `target="_blank"`；參照式連結的定義行同樣適用 |
 | `https://example.com` | 裸網址自動轉為連結，結尾的標點留在文字中 |
+| `<https://example.com>` | 自動連結；角括號屬於語法，不會輸出（v2.0.12 起） |
 | `[文字][ref]` 搭配 `[ref]: https://example.com "標題"` | 參照式連結；`ref` 不分大小寫，定義行本身不輸出 |
 
 帶有其他協定的網址（如 `javascript:`、`ftp:`）不轉為連結，原樣輸出為文字。協定須為小寫（`MAILTO:` 維持文字），裸寫的 `mailto:` 位址也不轉為連結。
@@ -35,12 +36,14 @@
 
 ### 連結
 
-行內連結、裸網址、樣式包住網址、相對路徑與標題。
+行內連結、裸網址、自動連結、樣式包住網址、相對路徑與標題。
 
 ```demo
 <div id="out" class="nanomd"></div>
 <script type="text/markdown" id="md">
 Links: [NanoMD](https://nanomd.pardn.io), bare URL https://github.com/pardnchiu/NanoMD.
+
+Autolinks: <https://nanomd.pardn.io>, <https://github.com/pardnchiu/NanoMD>
 
 Styles around bare URLs: **https://nanomd.pardn.io**, ~~https://github.com~~, *https://nanomd.pardn.io*, _https://github.com_
 

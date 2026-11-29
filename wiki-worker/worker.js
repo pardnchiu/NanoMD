@@ -3,6 +3,9 @@ import redirects from "./redirects.json";
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.searchParams.get("lang") === "zh" && (url.pathname === "/" || url.pathname === "/index.html")) {
+      return Response.redirect(new URL("/zh/", url).toString(), 301);
+    }
     const key = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, "") : url.pathname;
     const target = redirects[key];
     if (target) return Response.redirect(new URL(target, url).toString(), 301);

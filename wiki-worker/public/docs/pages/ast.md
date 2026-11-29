@@ -7,9 +7,9 @@ The `AST` returned by `Parse()` is an array of `BlockNode`s (it extends `Array`)
 | `type` | Fields | Syntax |
 |---|---|---|
 | `text` | `children: InlineNode[]` | Paragraph; adjacent lines are joined by a `text` node whose value is `"\n"` |
-| `heading` | `level`, `children` | `#` to `######`, Setext |
+| `heading` | `level`, `children` | `#` to `######` (closing `#` sequence removed), Setext |
 | `blockquote` | `tag?`, `children: BlockNode[]` | `>`; `tag` is `note` / `tip` / `important` / `warning` / `caution` |
-| `list` | `ordered`, `children: ListItem[]` | `-`, `*`, `1.` |
+| `list` | `ordered`, `start?`, `children: ListItem[]` | `-`, `*`, `1.`; `start` is set when an ordered list does not start at 1 |
 | `table` | `align`, `children: TableRow[]` | GFM tables; each `align` entry is `left` / `center` / `right` / `null` |
 | `codeBlock` | `lang?`, `value` | ` ``` ` / `~~~` fences; no `lang` when the fence is unclosed |
 | `html` | `value` | Lines that start with an HTML tag (original text, sanitized at output) |
@@ -25,7 +25,7 @@ The `AST` returned by `Parse()` is an array of `BlockNode`s (it extends `Array`)
 | `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | Bold, italic, strikethrough, highlight, subscript, superscript |
 | `code` | `value` | Code span; may sit inside a style node's `children` |
 | `math` | `value` | `$...$` |
-| `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | Links (`http(s)`, `mailto:`, `tel:`, relative paths), images, videos, bare URLs, file paths, `#tag`; `tag` is `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag` (`href` holds the tag without `#`) |
+| `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | Links (`http(s)`, `mailto:`, `tel:`, relative paths), images, videos, bare URLs, `<https://...>` autolinks, file paths, `#tag`; `tag` is `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag` (`href` holds the tag without `#`) |
 | `footnoteRef` | `id`, `index` | `[^id]`; `index` is its number |
 | `br` | — | `<br>` inside a paragraph or table cell |
 

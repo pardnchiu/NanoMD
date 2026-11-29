@@ -7,6 +7,8 @@
 | 寫法 | 輸出 |
 |---|---|
 | `#`～`######` 加空白與文字 | `md-h1`～`md-h6` |
+| `## heading ##` | 空白後結尾的 `#` 序列會移除，輸出 `heading`（v2.0.12 起） |
+| `## C#` | 前方沒有空白的 `#` 屬於文字，輸出 `C#` |
 | 文字下一行接 `===` | `md-h1`（Setext） |
 | 文字下一行接 `---` | `md-h2`（Setext） |
 | 任何標題，搭配 `Init({ parseHeading: true })` | 以相同 class 的 `<h1>`～`<h6>` 取代 `<span>`；見 [API 參考](/zh/parser-api) |
@@ -52,6 +54,9 @@ raw HTML 內作者寫的換行（`<br>`、`<br/>`、`<br />`）會輸出為 `<br
 #### Heading ==H4==
 ##### Heading H5
 ###### Heading H6
+
+## Closing hashes are removed ##
+### C# stays in the text
 
 Setext H1^(2)^
 ===

@@ -1,6 +1,6 @@
 # Theming
 
-All NanoMD styles are scoped to the `.nanomd` container; this page covers how the styles load, the dark mode attributes and the CSS variables you can override.
+All NanoMD styles are scoped to the `.nanomd` container; this page covers how the styles load, the dark mode attributes, the fixed font sizes and the CSS variables you can override.
 
 ## Loading
 
@@ -64,5 +64,35 @@ A second copy of `parser.js` with `data-nanomd-css="off"` adds no stylesheet; th
   const out = document.getElementById("out");
   out.innerHTML = MDParser.Parse("> [!TIP]\n> Dark mode with a custom [accent](https://nanomd.pardn.io) and ==mark==.").html();
   addEventListener("load", () => console.log(getComputedStyle(out.querySelector(".md-link")).color));
+</script>
+```
+
+## Font Sizes
+
+Block elements use fixed `rem` sizes, so they stay the same whatever font size the host page or the `.nanomd` container sets; paragraphs and inline formatting follow the container:
+
+| Element | Font size |
+|---|---|
+| Headings `md-h1` to `md-h6` | `1.75rem`, `1.5rem`, `1.25rem`, `1.125rem`, `1rem`, `0.875rem` |
+| Lists, list items, blockquotes, alerts and alert titles | `1rem` |
+| Table cells `th`, `td` and the footnote section `md-footnotes` | `0.875rem` |
+| Inline code | `0.875rem`; `0.75rem` inside tables |
+| Code blocks, file name tab and copy button | `0.75rem` |
+| Paragraphs `md-line` | Inherit the font size of `.nanomd` |
+| `del`, `b`, `strong`, `i`, `em`, `mark` | Inherit their parent |
+| `sub`, `sup` | `smaller`, relative to their parent |
+
+The container below sets `font-size:20px`; the paragraph, bold text and `sub` follow it while the list, blockquote, table and footnotes keep their fixed sizes.
+
+```demo
+<div id="out" class="nanomd" style="font-size:20px"></div>
+<script>
+  const out = document.getElementById("out");
+  out.innerHTML = MDParser.Parse("Paragraph with **bold** and H~2~O[^1]\n\n- List item\n\n> Quote\n\n| A |\n|---|\n| cell |\n\n[^1]: Footnote").html();
+  addEventListener("load", () => {
+    for (const sel of [".md-line", ".md-bold", "sub", ".md-list li", ".md-quote", ".md-table td", ".md-footnotes"]) {
+      console.log(sel, getComputedStyle(out.querySelector(sel)).fontSize);
+    }
+  });
 </script>
 ```
