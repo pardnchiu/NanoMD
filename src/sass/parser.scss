@@ -121,6 +121,8 @@
   letter-spacing: 0.03em;
   word-break: break-word;
   overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 
   &,
   * {

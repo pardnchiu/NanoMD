@@ -1,4 +1,4 @@
-最後更新：2026-10-20
+最後更新：2026-11-29
 
 > [!NOTE]
 > 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成，英文版請參閱 [這裡](../README.md)。
