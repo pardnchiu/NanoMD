@@ -8,14 +8,14 @@
 |---|---|
 | 瀏覽器 | 支援 ES2022、RegExp lookbehind 與 `\p{L}`：Chrome、Edge、Firefox、Safari 16.4+ |
 | Node.js | 22 以上（使用 ESM 或 `require()` 時） |
-| 網路 | 啟用 Mermaid、KaTeX、Chart.js、code-prettify 時需連線至 `cdn.jsdelivr.net`，見 [依賴與渲染](/zh/runtime-dependencies) |
+| 網路 | 啟用 Mermaid、KaTeX、Chart.js、highlight.js 時需連線至 `cdn.jsdelivr.net`，見 [依賴與渲染](/zh/runtime-dependencies) |
 
 ## 安裝
 
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.6/dist/parser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.15/dist/parser.js"></script>
 ```
 
 載入後提供全域 `MDParser`，並自動在 `<head>` 插入同目錄的 `parser.css`。

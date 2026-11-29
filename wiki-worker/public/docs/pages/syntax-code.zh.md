@@ -9,11 +9,53 @@
 | 開頭 | 3 個以上的 `` ` `` 或 `~`，後面可接語言標籤 |
 | 結尾 | 同一種字元，數量不少於開頭 |
 | 巢狀 | 外層用較長或不同字元的圍欄，內層的 ` ``` ` 不會提早結束 |
-| 語言標籤 | 轉小寫；常見語言加上 `language-xxx` class 供上色，並顯示在區塊左上角 |
+| 語言標籤 | 轉小寫並顯示在區塊左上角；常見語言另加上 `language-xxx` class |
 | 縮排 | 依第一行的縮排對齊，整段向左移除同樣寬度 |
 | 未閉合 | 讀到文件結尾為止，不帶語言標籤 |
 
 每個程式碼區塊都附複製按鈕，點擊後顯示 `copied` 一秒，結果可用 `OnCopyClick` 接收，見 [API 參考](/zh/parser-api)。
+
+## 語法上色
+
+`Init()` 啟用 `highlight` 後，`Refresh()` 會為 highlight.js 認得語言標籤的程式碼區塊上色，包含 `yaml` 這類不在 `language-xxx` 清單內的語言（v2.0.13 起）。沒有語言標籤或標籤無法辨識的區塊維持原樣。跨行的註解與字串在每一行都保持同一個顏色。
+
+````demo
+<div id="out" class="nanomd"></div>
+<script type="text/markdown" id="md">
+```go
+func main() {
+	fmt.Println(`raw
+string`)
+}
+```
+
+```yaml
+on:
+  push:
+    branches: [main] # comment
+```
+
+```unknownlang
+const a = 1;
+```
+
+```
+const a = 1;
+```
+</script>
+<script>
+  const out = document.getElementById("out");
+  out.innerHTML = MDParser.Parse(document.getElementById("md").textContent).html();
+  MDParser.Init({ enable: { highlight: true } })
+    .then(() => MDParser.Refresh(out))
+    .then(() => {
+      for (const pre of out.querySelectorAll("pre")) {
+        console.log(pre.getAttribute("name") || "(none)", pre.querySelector(".hljs-keyword, .hljs-string, .hljs-attr") ? "highlighted" : "plain");
+      }
+    })
+    .catch((err) => console.error(err.message));
+</script>
+````
 
 ## 會另外渲染的區塊
 

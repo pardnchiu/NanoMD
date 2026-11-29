@@ -21,7 +21,7 @@ Last updated: 2026-10-20
 
 ---
 
-> A TypeScript Markdown parser with a JSON AST, on-demand Mermaid/KaTeX/Chart.js rendering, and sanitized HTML output
+> A Markdown to HTML parser for the browser and Node: one script tag or an import, with a JSON AST, on-demand Mermaid/KaTeX/Chart.js rendering, and sanitized output
 
 ## Table of Contents
 

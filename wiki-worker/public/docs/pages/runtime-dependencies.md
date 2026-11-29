@@ -1,6 +1,6 @@
 # Dependencies and Refresh
 
-`Init()` loads Mermaid, KaTeX, Chart.js and code-prettify on demand, and `Refresh()` renders them inside a container on the page; this page covers how the two divide the work and how blocks fall back.
+`Init()` loads Mermaid, KaTeX, Chart.js and highlight.js on demand, and `Refresh()` renders them inside a container on the page; this page covers how the two divide the work and how blocks fall back.
 
 ## Init
 
@@ -14,10 +14,10 @@ MDParser.Init({ enable: { mermaid: true, latex: true, highlight: true, chartjs: 
 |---|---|---|
 | `mermaid` | Mermaid 11.4.1 | ` ```mermaid ` |
 | `latex` | KaTeX 0.16.11 (JS and CSS) | ` ```math `, `$...$` |
-| `highlight` | code-prettify | Code block highlighting |
+| `highlight` | highlight.js 11.12.0 (code-prettify before v2.0.13) | Code blocks whose language highlight.js recognizes |
 | `chartjs` | Chart.js 4.5.1 | ` ```chartjs ` |
 
-The second argument overrides any URL (`mermaidjs`, `katexjs`, `katexcss`, `googleprettifyjs`, `chartjs`); the rest fall back to `DEFAULT_ENDPOINT`. Each URL is inserted once; when one fails to load, the Promise rejects with `[Unavailable] <url>: failed to load`. In Node.js, `Init()` only sets options and loads nothing.
+The second argument overrides any URL (`mermaidjs`, `katexjs`, `katexcss`, `highlightjs`, `chartjs`); the rest fall back to `DEFAULT_ENDPOINT`. Each URL is inserted once; when one fails to load, the Promise rejects with `[Unavailable] <url>: failed to load`. In Node.js, `Init()` only sets options and loads nothing.
 
 ## Refresh
 
@@ -29,7 +29,7 @@ The second argument overrides any URL (`mermaidjs`, `katexjs`, `katexcss`, `goog
 | File links | Binds clicks that call `fileEndpoint`; see [File Links](/file-links) |
 | Chart.js | Draws from `data-chart`, first destroying charts that left the page |
 | KaTeX | Block and inline math |
-| code-prettify | Highlights code blocks |
+| highlight.js | Highlights code blocks whose language tag highlight.js recognizes; blocks without a tag stay plain |
 | Mermaid | Checks the syntax, then generates the SVG |
 
 The container must already be in the document; otherwise nothing is processed and `[Invalid] container: not attached to the document` is logged.

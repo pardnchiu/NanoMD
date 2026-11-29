@@ -9,11 +9,53 @@ This page covers the fence rules for code blocks and the three blocks that get e
 | Opening | 3 or more `` ` `` or `~`, optionally followed by a language tag |
 | Closing | The same character, at least as many as the opening |
 | Nesting | Use a longer or different fence outside; an inner ` ``` ` does not close it early |
-| Language tag | Lowercased; common languages get a `language-xxx` class for highlighting and a label in the top-left corner |
+| Language tag | Lowercased and shown as a label in the top-left corner; common languages also get a `language-xxx` class |
 | Indentation | Aligned to the first line; the same width is removed from every line |
 | Unclosed | Runs to the end of the document, without a language tag |
 
 Every code block has a copy button that shows `copied` for a second after a click, and `OnCopyClick` receives the result; see [API Reference](/parser-api).
+
+## Highlighting
+
+With `highlight` enabled in `Init()`, `Refresh()` colors every code block whose language tag highlight.js recognizes, including tags outside the `language-xxx` list such as `yaml` (since v2.0.13). Blocks without a tag or with an unknown tag stay plain. Multi-line comments and strings keep their color across lines.
+
+````demo
+<div id="out" class="nanomd"></div>
+<script type="text/markdown" id="md">
+```go
+func main() {
+	fmt.Println(`raw
+string`)
+}
+```
+
+```yaml
+on:
+  push:
+    branches: [main] # comment
+```
+
+```unknownlang
+const a = 1;
+```
+
+```
+const a = 1;
+```
+</script>
+<script>
+  const out = document.getElementById("out");
+  out.innerHTML = MDParser.Parse(document.getElementById("md").textContent).html();
+  MDParser.Init({ enable: { highlight: true } })
+    .then(() => MDParser.Refresh(out))
+    .then(() => {
+      for (const pre of out.querySelectorAll("pre")) {
+        console.log(pre.getAttribute("name") || "(none)", pre.querySelector(".hljs-keyword, .hljs-string, .hljs-attr") ? "highlighted" : "plain");
+      }
+    })
+    .catch((err) => console.error(err.message));
+</script>
+````
 
 ## Blocks with Extra Rendering
 

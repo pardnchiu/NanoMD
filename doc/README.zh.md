@@ -21,7 +21,7 @@
 
 ---
 
-> TypeScript Markdown 解析器，具備 JSON AST、按需載入的 Mermaid／KaTeX／Chart.js 渲染與安全的 HTML 輸出
+> 瀏覽器與 Node 通用的 Markdown 解析器，一個 script 標籤或 import 即可使用，具備 JSON AST、按需載入的 Mermaid／KaTeX／Chart.js 渲染與安全的 HTML 輸出
 
 ## 目錄
 

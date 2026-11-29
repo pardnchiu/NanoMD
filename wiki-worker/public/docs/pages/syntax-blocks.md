@@ -7,6 +7,8 @@ This page covers headings, paragraphs and blank lines, blockquotes with GitHub a
 | Syntax | Output |
 |---|---|
 | `#` to `######`, a space and text | `md-h1` to `md-h6` |
+| `## heading ##` | A closing run of `#` after whitespace is removed: `heading` (since v2.0.12) |
+| `## C#` | A `#` with no whitespace before it is part of the text: `C#` |
 | Text followed by a `===` line | `md-h1` (Setext) |
 | Text followed by a `---` line | `md-h2` (Setext) |
 | Any heading with `Init({ parseHeading: true })` | `<h1>` to `<h6>` with the same class instead of `<span>`; see [API Reference](/parser-api) |
@@ -52,6 +54,9 @@ ATX headings 1 to 6 with inline formatting, and Setext headings.
 #### Heading ==H4==
 ##### Heading H5
 ###### Heading H6
+
+## Closing hashes are removed ##
+### C# stays in the text
 
 Setext H1^(2)^
 ===

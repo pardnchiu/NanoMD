@@ -21,7 +21,7 @@ container.innerHTML = html;
 | raw HTML 內的換行 | `<br class="md-br">`（v2.0.11 起） |
 | 粗體 | `<span class="md-bold">`；其餘行內樣式使用 `<em>`、`<del>`、`<mark>`、`<sub>`、`<sup>` |
 | 引言／提示框 | `<blockquote class="md-quote">`；提示框加上 `md-alert md-alert-{tag}` 與 `md-alert-title` |
-| 清單 | `<ul class="md-list">`／`<ol class="md-list">`，任務項目為 `<li class="md-task">` |
+| 清單 | `<ul class="md-list">`／`<ol class="md-list">`，有序清單不從 1 開始時加上 `start="N"`；任務項目為 `<li class="md-task">` |
 | 表格 | `<div class="md-table-wrap"><table class="md-table">`；表格依內容寬度顯示，超出時在外層內捲動 |
 | 程式碼區塊 | `<pre class="prettyprint" name="{lang}">`，每行一個 `<li>`，附 `<button class="copy">` |
 | mermaid／math／chartjs | `md-mermaid`／`md-latex`／`md-chart` 外殼，內含備用的程式碼區塊 |

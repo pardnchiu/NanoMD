@@ -37,7 +37,7 @@ graph LR
 | 資料與渲染分離 | `Parse()` 只回傳節點樹，`json()` 可複製成純資料交給 Web 以外的渲染器 |
 | 單趟逐行 | 每行只判斷一次，耗時與文件大小成線性關係 |
 | 跳脫在輸出時進行 | AST 保留原文，`html()` 才跳脫文字與屬性 |
-| 依賴不自動載入 | Mermaid、KaTeX、Chart.js、prettify 只在 `Init()` 啟用時才載入 |
+| 依賴不自動載入 | Mermaid、KaTeX、Chart.js、highlight.js 只在 `Init()` 啟用時才載入 |
 | 失敗退回程式碼 | 依賴未載入或語法錯誤時，區塊維持顯示一般程式碼區塊 |
 
 模組級的完整圖表見 [doc/architecture.zh.md](https://github.com/pardnchiu/NanoMD/blob/main/doc/architecture.zh.md)；解析順序見 [解析流程](/zh/parsing-pipeline)。

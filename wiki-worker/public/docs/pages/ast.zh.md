@@ -7,9 +7,9 @@
 | `type` | 欄位 | 對應語法 |
 |---|---|---|
 | `text` | `children: InlineNode[]` | 一般段落；相鄰行以值為 `"\n"` 的 `text` 節點連接 |
-| `heading` | `level`、`children` | `#`～`######`、Setext |
+| `heading` | `level`、`children` | `#`～`######`（移除結尾的 `#` 序列）、Setext |
 | `blockquote` | `tag?`、`children: BlockNode[]` | `>`；`tag` 為 `note`／`tip`／`important`／`warning`／`caution` |
-| `list` | `ordered`、`children: ListItem[]` | `-`、`*`、`1.` |
+| `list` | `ordered`、`start?`、`children: ListItem[]` | `-`、`*`、`1.`；有序清單不從 1 開始時才有 `start` |
 | `table` | `align`、`children: TableRow[]` | GFM 表格；`align` 每欄為 `left`／`center`／`right`／`null` |
 | `codeBlock` | `lang?`、`value` | ` ``` `／`~~~` 圍欄；未閉合時沒有 `lang` |
 | `html` | `value` | 以 HTML 標籤開頭的行（原文，輸出時才清洗） |
@@ -25,7 +25,7 @@
 | `b`、`em`、`del`、`mark`、`sub`、`sup` | `children` | 粗體、斜體、刪除線、標記、下標、上標 |
 | `code` | `value` | 行內程式碼；可位於樣式節點的 `children` 內 |
 | `math` | `value` | `$...$` |
-| `link` | `href`、`tag?`、`title?`、`width?`、`height?`、`children` | 連結（`http(s)`、`mailto:`、`tel:`、相對路徑）、圖片、影片、裸網址、檔案路徑、`#tag`；`tag` 為 `image`／`video`／`youtube`／`vimeo`／`file`／`hashtag`（`href` 為不含 `#` 的標籤） |
+| `link` | `href`、`tag?`、`title?`、`width?`、`height?`、`children` | 連結（`http(s)`、`mailto:`、`tel:`、相對路徑）、圖片、影片、裸網址、`<https://...>` 自動連結、檔案路徑、`#tag`；`tag` 為 `image`／`video`／`youtube`／`vimeo`／`file`／`hashtag`（`href` 為不含 `#` 的標籤） |
 | `footnoteRef` | `id`、`index` | `[^id]`，`index` 為編號 |
 | `br` | — | 段落或表格儲存格內的 `<br>` |
 

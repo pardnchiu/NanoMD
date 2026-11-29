@@ -5,7 +5,7 @@
   },
   "descriptions": {
     "en": {
-      "home": "NanoMD by Pardn Chiu is a TypeScript Markdown parser that turns Markdown into sanitized HTML and a JSON AST, with on-demand Mermaid, KaTeX and Chart.js.",
+      "home": "NanoMD by Pardn Chiu is a browser and Node Markdown parser that turns Markdown into sanitized HTML and a JSON AST, with on-demand Mermaid, KaTeX and Chart.js.",
       "getting-started": "Install NanoMD from npm or jsDelivr, render Markdown to HTML in the browser or Node.js, and enable optional renderers.",
       "v1-deprecated": "What v2 removed from NanoMD v1 (formerly PDMarkdownKit), how to keep using 1.11.6, the migration path from MDEditor and MDViewer, and v1 vs v2 benchmarks.",
       "vs-marked": "Markdown to HTML with NanoMD and marked: one document rendered side by side, syntax and sanitizing differences, and parse speed in Chrome and your browser.",
@@ -19,10 +19,10 @@
       "syntax-lists-tables": "Unordered, ordered, nested and task lists with tab width control, and GFM tables with column alignment.",
       "syntax-footnotes": "Footnote references and definitions, numbering by first reference, multi-line definitions and unresolved references.",
       "html-output": "How AST.html() turns the tree into HTML, which classes it emits, and how it differs from the JSON AST.",
-      "runtime-dependencies": "Load Mermaid, KaTeX, Chart.js and code-prettify on demand with Init(), render them with Refresh(), and handle fallbacks.",
+      "runtime-dependencies": "Load Mermaid, KaTeX, Chart.js and highlight.js on demand with Init(), render them with Refresh(), and handle fallbacks.",
       "file-links": "Turn local file paths into clickable links that call your own endpoint through the fileEndpoint option.",
       "hashtag-links": "Turn #tag in Markdown into links to your own tag pages through the hashtagEndpoint option, with Unicode and full-width tags.",
-      "theming": "The nanomd container class, auto-loaded parser.css, dark mode attributes and the CSS variables you can override.",
+      "theming": "The nanomd container class, auto-loaded parser.css, dark mode attributes, fixed rem font sizes and the CSS variables you can override.",
       "security": "How NanoMD escapes text and attributes and sanitizes raw HTML, links and URLs in its HTML output.",
       "parser-api": "Every export of MDParser: Parse, AST.html, Init, Refresh, OnCopyClick, ParseLines and the option types.",
       "chrome-extension": "NanoMD is a Markdown viewer for Chrome: open local .md files with a live Markdown preview, offline Mermaid and KaTeX, Cmd/Ctrl+S save and file URL access.",
@@ -43,10 +43,10 @@
       "syntax-lists-tables": "無序、有序、巢狀與任務清單及 tab 寬度設定，以及可對齊欄位的 GFM 表格。",
       "syntax-footnotes": "註腳引用與定義、依首次引用編號、多行定義與未定義引用的處理。",
       "html-output": "AST.html() 如何把節點樹輸出成 HTML、會產生哪些 class，以及與 JSON AST 的差別。",
-      "runtime-dependencies": "以 Init() 按需載入 Mermaid、KaTeX、Chart.js、code-prettify，以 Refresh() 渲染並處理退回。",
+      "runtime-dependencies": "以 Init() 按需載入 Mermaid、KaTeX、Chart.js、highlight.js，以 Refresh() 渲染並處理退回。",
       "file-links": "透過 fileEndpoint 選項，把本機檔案路徑變成會呼叫自訂端點的可點擊連結。",
       "hashtag-links": "透過 hashtagEndpoint 選項，把 Markdown 裡的 #tag 變成連到自訂標籤頁的連結，支援各語系與全形 ＃。",
-      "theming": "nanomd 容器 class、自動載入的 parser.css、深色模式屬性，以及可覆寫的 CSS 變數。",
+      "theming": "nanomd 容器 class、自動載入的 parser.css、深色模式屬性、固定的 rem 字級，以及可覆寫的 CSS 變數。",
       "security": "NanoMD 如何在 HTML 輸出中跳脫文字與屬性，並清洗 raw HTML、連結與網址。",
       "parser-api": "MDParser 的所有匯出：Parse、AST.html、Init、Refresh、OnCopyClick、ParseLines 與選項型別。",
       "chrome-extension": "NanoMD Chrome 擴充功能：在 Chrome 開啟本機 Markdown 檔並即時預覽，離線渲染 Mermaid 與 KaTeX，Cmd/Ctrl+S 存檔，附允許存取檔案網址步驟。",
@@ -69,7 +69,7 @@
       "syntax-lists-tables": "lists, task list, nested list, tables, alignment",
       "syntax-footnotes": "footnotes, references, numbering",
       "html-output": "html output, AST.html, classes",
-      "runtime-dependencies": "Init, Refresh, mermaid, katex, chart.js, prettify",
+      "runtime-dependencies": "Init, Refresh, mermaid, katex, chart.js, highlight.js",
       "file-links": "file links, fileEndpoint, local files",
       "hashtag-links": "hashtag, #tag, hashtagEndpoint, tag links",
       "theming": "css, theme, dark mode, css variables",
@@ -93,7 +93,7 @@
       "syntax-lists-tables": "清單, 任務清單, 巢狀清單, 表格, 對齊",
       "syntax-footnotes": "註腳, 引用, 編號",
       "html-output": "HTML 輸出, AST.html, class",
-      "runtime-dependencies": "Init, Refresh, Mermaid, KaTeX, Chart.js, prettify",
+      "runtime-dependencies": "Init, Refresh, Mermaid, KaTeX, Chart.js, highlight.js",
       "file-links": "檔案連結, fileEndpoint, 本機檔案",
       "hashtag-links": "hashtag, #tag, hashtagEndpoint, 標籤連結",
       "theming": "CSS, 主題, 深色模式, CSS 變數",
@@ -118,7 +118,8 @@
       "https://github.com/pardnchiu",
       "https://dev.to/pardnchiu",
       "https://x.com/pardnchiu"
-    ]
+    ],
+    "name_zh": "邱敬幃"
   },
   "organization": {
     "id": "https://pardn.io/#organization",

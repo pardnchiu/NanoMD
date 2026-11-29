@@ -8,6 +8,7 @@ This page covers unordered, ordered, nested and task lists, the indent width set
 |---|---|
 | `- item`, `* item` | `<ul class="md-list">` |
 | `1. item` | `<ol class="md-list">` |
+| `3. item` | `<ol class="md-list" start="3">`; the first item's number sets where the list starts (since v2.0.12) |
 | `- [ ] todo`, `- [x] done`, `- [X] done` | `<li class="md-task">` with a disabled checkbox |
 | More indentation than the parent | Nested list; the marker changes with depth: `ul` uses disc, circle, square, `+`, `-`, `>` and `ol` uses decimal, upper-alpha, lower-alpha, upper-roman, lower-roman, `>` |
 | Indented content on the next line | Belongs to the same item and can hold any block |
@@ -34,7 +35,7 @@ Cells accept inline formatting; the table sizes to its content, a cell wraps onc
 
 ### Lists
 
-Bullets with nesting, ordered items and task items.
+Bullets with nesting, ordered items, an ordered list starting at 3 and task items.
 
 ```demo
 <div id="out" class="nanomd"></div>
@@ -46,6 +47,11 @@ Bullets with nesting, ordered items and task items.
 
 1. First
 2. Second
+
+A list starting at three:
+
+3. Third
+4. Fourth
 
 - [ ] Todo
 - [x] Done
