@@ -228,6 +228,7 @@
   padding: 0.125rem 0 0.125rem 0.875rem;
   border-left: 0.25rem solid var(--accent);
   color: var(--gray-3);
+  font-size: 1rem;
 }
 
 .nanomd hr {
@@ -280,6 +281,7 @@
   max-width: 40rem;
   border: 1px solid var(--gray-2);
   padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
   line-height: 1.65;
   text-align: left;
   color: var(--ink);
@@ -302,6 +304,7 @@
   display: block;
   margin: 0.25rem 0;
   padding-left: 1.5rem;
+  font-size: 1rem;
   white-space: normal;
 }
 
@@ -357,6 +360,7 @@
 
 .nanomd .md-list li {
   padding: 1px 0;
+  font-size: 1rem;
   overflow-wrap: anywhere;
 }
 
@@ -549,11 +553,13 @@
   border-radius: 0 0.25rem 0.25rem 0;
   background: color-mix(in srgb, var(--alert-color) 10%, transparent);
   color: var(--text-color);
+  font-size: 1rem;
 }
 
 .nanomd .md-alert-title {
   display: block;
   font-weight: 600;
+  font-size: 1rem;
   color: var(--alert-color);
 }
 
@@ -583,7 +589,7 @@
   margin-top: 0.75rem;
   padding-top: 0.5rem;
   border-top: 1px solid var(--gray-2);
-  font-size: small;
+  font-size: 0.875rem;
 }
 
 .nanomd section.md-footnotes > ol {
@@ -595,6 +601,14 @@
   width: auto;
   background: var(--mark);
   color: inherit;
+}
+
+.nanomd :where(del, b, strong, i, em, mark) {
+  font-size: inherit;
+}
+
+.nanomd :where(sub, sup) {
+  font-size: smaller;
 }
 
 .nanomd .md-img {
