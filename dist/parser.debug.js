@@ -632,7 +632,7 @@ var MDParser = (() => {
     const items = rows.map((row) => `<li>${escapeHTML(StripIndent(row, indent))}</li>`).join("");
     const name = lang ? ` name="${escapeAttr(lang)}"` : "";
     const langClass = CODE_TYPES.includes(lang) ? ` class="language-${lang}"` : "";
-    return `<pre class="prettyprint"${name}><code${langClass}${name}><ol>${items}</ol></code><button class="copy"></button></pre>`;
+    return `<pre class="prettyprint"${name}><code${langClass}${name}><ol>${items}</ol></code><button type="button" class="copy" aria-label="Copy code"></button></pre>`;
   }
   function renderTable(node) {
     const [head, ...rows] = node.children;
