@@ -1,8 +1,3 @@
-> [!NOTE]
-> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成，英文版請參閱 [這裡](https://github.com/pardnchiu/NanoMD/blob/main/README.md)。
-
----
-
 <p align="center">
 <strong>FAST MARKDOWN TO AST AND HTML IN ONE PARSER!</strong>
 </p>
@@ -32,7 +27,7 @@
 
 ## 功能特點
 
-> `npm i @pardnchiu/nanomd` · [完整文件](https://github.com/pardnchiu/NanoMD/blob/main/doc/doc.zh.md) · [v1 停用說明](https://github.com/pardnchiu/NanoMD/blob/main/doc/v1-deprecated.zh.md) · [文件站](https://nanomd.pardn.io/)
+> `npm i @pardnchiu/nanomd` · [v1 停用說明](/zh/v1-deprecated)
 
 - **單趟逐行解析** — 每行只掃描一次即建好整棵樹，4 MB 文件約 90 ms，比 v1 快 30 倍起，1 MB 文件差距超過 380 倍。
 - **與渲染無關的 AST** — `Parse()` 回傳節點樹，`json()` 可複製成純資料，Web 與 SSR 直接用 `html()`，iOS、Flutter 等原生渲染可依同一份結果自行開發。
@@ -42,7 +37,7 @@
 
 ## 效能比較
 
-將[文件站](https://nanomd.pardn.io/zh/)的文件頁合併成一份文件，重複放大到各尺寸後，在 macOS 的 headless Chrome 155 以 v1.11.6、v2 與 marked 18.1.1 量測轉成 HTML 的耗時。每個案例先暖機 5 次，再連續執行至少 1.5 秒取平均；單次超過 3 秒只量一次，超過 15 秒記為超時。並排渲染與瀏覽器現場測速見[與 marked 比較](https://nanomd.pardn.io/zh/vs-marked)。
+將[文件站](/zh/)的文件頁合併成一份文件，重複放大到各尺寸後，在 macOS 的 headless Chrome 155 以 v1.11.6、v2 與 marked 18.1.1 量測轉成 HTML 的耗時。每個案例先暖機 5 次，再連續執行至少 1.5 秒取平均；單次超過 3 秒只量一次，超過 15 秒記為超時。並排渲染與瀏覽器現場測速見[與 marked 比較](/zh/vs-marked)。
 
 | 文件大小 | v1.11.6 `new MDParser().parse()` | v2 `Parse().html()` | marked `marked.parse()` | v1 / v2 | marked / v2 |
 | -------- | -------------------------------- | ------------------- | ----------------------- | ------- | ----------- |
@@ -53,9 +48,19 @@
 | 2.00 MB  | 超時（超過 15 秒）               | 44.6 ms             | 53.9 ms                 | 超時    | 1.21×       |
 | 4.00 MB  | 超時（超過 15 秒）               | 88.3 ms             | 101.7 ms                | 超時    | 1.15×       |
 
+在 Apple Silicon Mac 的 Node.js 26 以 v2 對比 markdown-it 15.0.3，範圍 4 KB 到 40 MB：將 `bench/sample.md` 重複放大到各尺寸，每個函式庫與尺寸各自在獨立程序中執行，取最多 50 次、累計至少一秒的中位數。執行 `npm run bench` 可重現；語法差異與並排渲染見[與 markdown-it 比較](/zh/vs-markdown-it)。
+
+| 文件大小 | v2 `Parse().html()` | markdown-it `md.render()` | markdown-it / v2 |
+| --- | --- | --- | --- |
+| 4 KB | 0.17 ms | 0.32 ms | 1.83× |
+| 40 KB | 1.56 ms | 2.49 ms | 1.60× |
+| 400 KB | 17.0 ms | 29.1 ms | 1.71× |
+| 4 MB | 176 ms | 314 ms | 1.78× |
+| 40 MB | 1.90 s | 3.36 s | 1.77× |
+
 ## Chrome 擴充功能
 
-> [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/nanomd/pdklinlfmpobpakengplkhbbneaamijd) · [使用說明](https://nanomd.pardn.io/zh/chrome-extension) · [隱私權政策](https://nanomd.pardn.io/zh/chrome-extension-privacy)
+> [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/nanomd/pdklinlfmpobpakengplkhbbneaamijd) · [使用說明](/zh/chrome-extension) · [隱私權政策](/zh/chrome-extension-privacy)
 
 在 Chrome 開啟本機 `.md` 或 `.markdown` 檔案，NanoMD 會以本解析器渲染：左側是原始碼編輯區，右側預覽隨輸入即時更新，Mermaid、KaTeX、Chart.js 與程式碼高亮皆打包在擴充功能內。按 `Cmd/Ctrl + S` 把編輯內容寫回選定的檔案，分頁標題出現 `●` 表示尚未存檔。
 
@@ -65,8 +70,6 @@
 <img src="/static/image/chrome_file_access.png" alt="NanoMD 擴充功能詳細資料中的「允許存取檔案網址」開關" width="600">
 
 ## 架構
-
-> [完整架構](https://github.com/pardnchiu/NanoMD/blob/main/doc/architecture.zh.md)
 
 ```mermaid
 graph LR

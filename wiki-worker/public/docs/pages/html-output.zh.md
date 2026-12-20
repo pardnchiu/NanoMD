@@ -23,7 +23,7 @@ container.innerHTML = html;
 | 引言／提示框 | `<blockquote class="md-quote">`；提示框加上 `md-alert md-alert-{tag}` 與 `md-alert-title` |
 | 清單 | `<ul class="md-list">`／`<ol class="md-list">`，有序清單不從 1 開始時加上 `start="N"`；任務項目為 `<li class="md-task">` |
 | 表格 | `<div class="md-table-wrap"><table class="md-table">`；表格依內容寬度顯示，超出時在外層內捲動 |
-| 程式碼區塊 | `<pre class="prettyprint" name="{lang}">`，每行一個 `<li>`，附 `<button class="copy">` |
+| 程式碼區塊 | `<pre class="prettyprint" name="{lang}">`，每行一個 `<li>`，附 `<button type="button" class="copy" aria-label="Copy code">` |
 | mermaid／math／chartjs | `md-mermaid`／`md-latex`／`md-chart` 外殼，內含備用的程式碼區塊 |
 | 連結 | `<a class="md-link" target="_blank" rel="noopener">`，`mailto:`／`tel:` 連結不加 `target` 與 `rel`；圖片與影片為 `md-img`，YouTube／Vimeo 附 `md-embed`；檔案路徑與 `#tag` 只在設定對應 endpoint 時輸出 `md-file-link`／`md-hashtag` |
 | 註腳 | `md-footnote-ref` 與 `md-footnotes` |

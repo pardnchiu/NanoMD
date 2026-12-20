@@ -6,7 +6,7 @@
     "sync-tags": "node sync-tags.js",
     "sync-nanomd": "node sync-nanomd.js",
     "dev": "node build.js && wrangler dev",
-    "deploy": "node build.js && node indexnow.js --ensure-key && wrangler deploy && node indexnow.js"
+    "deploy": "node sync-tags.js && node build.js && node indexnow.js --ensure-key && wrangler deploy && node indexnow.js"
   },
   "devDependencies": {
     "wrangler": "^4.107.0"

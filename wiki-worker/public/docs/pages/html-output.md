@@ -23,7 +23,7 @@ container.innerHTML = html;
 | Blockquote / alert | `<blockquote class="md-quote">`; alerts add `md-alert md-alert-{tag}` and `md-alert-title` |
 | Lists | `<ul class="md-list">` / `<ol class="md-list">`, with `start="N"` when an ordered list does not start at 1; task items are `<li class="md-task">` |
 | Tables | `<div class="md-table-wrap"><table class="md-table">`; the table sizes to its content and scrolls inside the wrapper when wider |
-| Code blocks | `<pre class="prettyprint" name="{lang}">`, one `<li>` per line, with a `<button class="copy">` |
+| Code blocks | `<pre class="prettyprint" name="{lang}">`, one `<li>` per line, with a `<button type="button" class="copy" aria-label="Copy code">` |
 | mermaid / math / chartjs | `md-mermaid` / `md-latex` / `md-chart` wrappers holding a fallback code block |
 | Links | `<a class="md-link" target="_blank" rel="noopener">`, while `mailto:` / `tel:` links omit `target` and `rel`; images and videos are `md-img`, YouTube/Vimeo add `md-embed`; file paths and `#tag` become `md-file-link` / `md-hashtag` only when their endpoint is set |
 | Footnotes | `md-footnote-ref` and `md-footnotes` |
