@@ -111,6 +111,30 @@
 
 樣式包住行內程式碼：**粗體 \`代碼\`**、*斜體 \`a*b\`*、~~刪除 \`x\`~~、==標記 \`y\`==、**a** \`c\` **b**、\`**不是粗體**\`
 
+HTML mark：<mark>**粗體**</mark>、<mark>**粗體**，後接 *斜體* 與 \`code\`</mark>、**粗體包住 <mark>標記</mark>**、\`<mark>**不是標記**</mark>\`
+
+<mark>**行首標記**</mark>：後接文字
+
+- <mark>**清單項目**</mark>：後接文字
+- [ ] 1. 任務：<mark>**先停一下**，等確認</mark>
+  - 應該看到：<mark>**巢狀項目**</mark>
+
+HTML 上下標：H<sub>**2**</sub>O、x<sup>*n*+1</sup>、**x<sup>2</sup>**、==H<sub>2</sub>O==、~~a<sup>b</sup>~~、註<sup>[連結](https://nanomd.pardn.io)</sup>
+
+HTML 行內標籤：<b>*粗斜*</b>、<strong>\`code\`</strong>、<em>**粗斜**</em>、<i>==標記==</i>、<del>**刪除**</del>、<s>*刪除*</s>、<u>**底線**</u>、<ins>*插入*</ins>、<kbd>**Ctrl**</kbd>、<small>**小字**</small>、<small>附註文字，含 **粗體** 與 *斜體*</small>
+
+HTML 標籤巢狀：<b><i>粗斜</i></b>、<mark>a <sup>**b**</sup> c</mark>、<b>外 <b>內</b> 外</b>、[H<sub>2</sub>O 連結](https://nanomd.pardn.io)、<SUP>大寫</SUP>
+
+<sup>**行首上標**</sup> 後接 *斜體*
+
+<sub>**含其他標籤**時整行維持 <a href="https://nanomd.pardn.io">raw HTML</a></sub>
+
+維持文字：\`<sup>**x**</sup>\`、<sup>沒有結尾 **粗體**、\\<sup>跳脫\\</sup>
+
+| HTML | 混用 |
+| --- | --- |
+| x<sup>**2**</sup> | <kbd>**Ctrl**</kbd> + <kbd>C</kbd> |
+
 ## 段落與換行
 
 段落合併：相鄰的兩行

@@ -136,6 +136,10 @@ function renderInline(node: InlineNode): string {
     case "mark":
     case "sub":
     case "sup":
+    case "u":
+    case "ins":
+    case "kbd":
+    case "small":
       return `<${node.type}>${renderInlines(node.children)}</${node.type}>`;
     case "br":
       return `<br class="md-br">`;

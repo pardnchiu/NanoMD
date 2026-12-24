@@ -32,7 +32,27 @@ var MDParser = (() => {
   });
 
   // src/parser/regex.ts
-  var REGEX_HTML_DOM = /^\s*<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/;
+  var HTML_INLINE_TYPES = {
+    b: "b",
+    strong: "b",
+    em: "em",
+    i: "em",
+    del: "del",
+    s: "del",
+    mark: "mark",
+    sub: "sub",
+    sup: "sup",
+    u: "u",
+    ins: "ins",
+    kbd: "kbd",
+    small: "small"
+  };
+  var HTML_INLINE_TAGS = Object.keys(HTML_INLINE_TYPES).join("|");
+  var REGEX_HTML_INLINE = new RegExp(`<(${HTML_INLINE_TAGS})>((?:(?!<\\1>).)+?)<\\/\\1>`, "gi");
+  var REGEX_HTML_DOM = new RegExp(
+    `^(?!(?!.*<\\/?(?!(?:${HTML_INLINE_TAGS}|br)\\s*\\/?>)[a-z][a-z0-9-]*[\\s/>])\\s*<(${HTML_INLINE_TAGS})>.+?<\\/\\1>)\\s*<\\/?[a-z][a-z0-9-]*(?:\\s[^<>]*)?\\/?>`,
+    "i"
+  );
   var REGEX_MD_CODE_BLOCK = /^(`{3,}(?=[^`]*$)|~{3,})(\S*)$/;
   var REGEX_MD_CODE_FENCE = /^\s*(```|~~~)/;
   var REGEX_MD_CODE_INLINE = /(?<![\\`])(`+)(?!`)(.+?)(?<!`)\1(?!`)/g;
@@ -371,7 +391,7 @@ var MDParser = (() => {
     const links = [];
     const mask = text.replace(/\u0000/g, "").replace(REGEX_MD_CODE_INLINE, (_, __, value) => {
       const code = value.startsWith(" ") && value.endsWith(" ") && /[^ ]/.test(value) ? value.slice(1, -1) : value;
-      links.push(REGEX_MD_FILE_PATH.test(code) ? { type: "link", href: code, tag: "file", children: [{ type: "text", value: code }] } : { type: "code", value: code });
+      links.push(REGEX_MD_FILE_PATH.test(code) ? { type: "link", href: code, tag: "file", children: [{ type: "code", value: code }] } : { type: "code", value: code });
       return `\0${links.length - 1}\0`;
     }).replace(REGEX_MD_MATH_INLINE, (_, value) => {
       links.push({ type: "math", value });
@@ -422,11 +442,11 @@ var MDParser = (() => {
     if (meta.ref !== void 0 && meta.refLabel !== void 0) {
       const children = RestoreLinks(meta.refLabel, links);
       const label = children.map((child) => "value" in child ? child.value : child.type === "link" ? child.children.map((c) => "value" in c ? c.value : "").join("") : "").join("");
-      return { node: { type: "linkRef", label, ref: meta.ref, children }, trail: "" };
+      return { node: { type: "linkRef", label, ref: meta.ref, children: RestoreLinks(MaskInlineHTML(meta.refLabel, links), links) }, trail: "" };
     }
     if (meta.href !== void 0 && meta.label !== void 0) {
       return {
-        node: linkNode(meta.href, RestoreLinks(meta.label, links), meta.linkTitle),
+        node: linkNode(meta.href, RestoreLinks(MaskInlineHTML(meta.label, links), links), meta.linkTitle),
         trail: ""
       };
     }
@@ -511,7 +531,22 @@ var MDParser = (() => {
 
   // src/parser/inline.ts
   function ParseInline(text) {
-    const { mask: masked, links } = ParseLink(text);
+    const { mask, links } = ParseLink(text);
+    return parseStyle(MaskInlineHTML(mask, links), links);
+  }
+  function MaskInlineHTML(text, links) {
+    let masked = text;
+    let previous;
+    do {
+      previous = masked;
+      masked = previous.replace(REGEX_HTML_INLINE, (_, tag, value) => {
+        links.push({ type: HTML_INLINE_TYPES[tag.toLowerCase()], children: parseStyle(MaskInlineHTML(value, links), links) });
+        return `\0${links.length - 1}\0`;
+      });
+    } while (masked !== previous);
+    return masked;
+  }
+  function parseStyle(masked, links) {
     const domMap = [];
     let last = 0;
     let match;
@@ -676,6 +711,10 @@ var MDParser = (() => {
       case "mark":
       case "sub":
       case "sup":
+      case "u":
+      case "ins":
+      case "kbd":
+      case "small":
         return `<${node.type}>${renderInlines(node.children)}</${node.type}>`;
       case "br":
         return `<br class="md-br">`;
@@ -992,6 +1031,12 @@ var MDParser = (() => {
     parseHeading: false
   };
   var insertedDependencies = /* @__PURE__ */ new Map();
+  if (typeof document !== "undefined") {
+    console.log(
+      "%cNanoMD\nGitHub: https://github.com/pardnchiu/NanoMD\nCreator: Pardn Chiu\nLicense: MIT",
+      "line-height: 1.75rem; font-size: 0.875rem;"
+    );
+  }
   if (typeof document !== "undefined" && SCRIPT_URL && SCRIPT_ELEMENT?.dataset.nanomdCss !== "off") {
     insertHead("style", new URL("parser.css", SCRIPT_URL).href).catch((err) => console.error(err.message));
   }
