@@ -34,6 +34,13 @@ export const PARSE_OPTIONS: { indent: number; fileEndpoint: string; hashtagEndpo
 
 const insertedDependencies = new Map<string, Promise<void>>();
 
+if (typeof document !== "undefined") {
+  console.log(
+    "%cNanoMD\nGitHub: https://github.com/pardnchiu/NanoMD\nCreator: Pardn Chiu\nLicense: MIT",
+    "line-height: 1.75rem; font-size: 0.875rem;",
+  );
+}
+
 if (typeof document !== "undefined" && SCRIPT_URL && SCRIPT_ELEMENT?.dataset.nanomdCss !== "off") {
   insertHead("style", new URL("parser.css", SCRIPT_URL).href).catch((err: Error) => console.error(err.message));
 }

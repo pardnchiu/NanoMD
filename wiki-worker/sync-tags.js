@@ -1,17 +1,28 @@
 const https = require("https");
 const fs = require("fs");
 const path = require("path");
+const { execFileSync } = require("child_process");
 
 // === Filled in by wiki-generate when this template is copied into a project ===
 const REPO = "pardnchiu/NanoMD"; // owner/repo
 
 const TAGS_DIR = path.join(__dirname, "public/docs/tags");
 
+function githubToken() {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN;
+  try {
+    return execFileSync("gh", ["auth", "token"], { encoding: "utf-8", stdio: ["ignore", "pipe", "ignore"], timeout: 10000 }).trim();
+  } catch {
+    return "";
+  }
+}
+const TOKEN = githubToken();
+
 function fetch(url) {
   return new Promise((resolve, reject) => {
     const headers = { "User-Agent": "wiki-sync", Accept: "application/vnd.github+json" };
     // GITHUB_TOKEN lifts the 60 req/h anonymous rate limit and is required for private repos
-    if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
     https.get(url, { headers }, res => {
       res.setEncoding("utf8");
       let body = "";

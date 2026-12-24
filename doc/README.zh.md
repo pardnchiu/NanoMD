@@ -1,7 +1,7 @@
-最後更新：2026-11-29
+最後更新：2026-12-06
 
 > [!NOTE]
-> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成，英文版請參閱 [這裡](../README.md)。
+> 此 README 由 [SKILL](https://github.com/agenvoy/skill-readme-generate) 生成。
 
 ---
 
@@ -17,6 +17,10 @@
 
 <p align="center">
 <a href="https://chromewebstore.google.com/detail/nanomd/pdklinlfmpobpakengplkhbbneaamijd"><img src="./chrome_web_store.svg" alt="Available in the Chrome Web Store" height="48"></a>
+</p>
+
+<p align="center">
+<a href="../README.md">English</a> · <strong>繁體中文</strong> · <a href="./README.ja.md">日本語</a> · <a href="./README.ko.md">한국어</a> · <a href="https://nanomd.pardn.io">文件</a>
 </p>
 
 ---
@@ -54,6 +58,16 @@
 | 1.00 MB  | 8,853 ms                         | 23.1 ms             | 26.3 ms                 | 383×    | 1.14×       |
 | 2.00 MB  | 超時（超過 15 秒）               | 44.6 ms             | 53.9 ms                 | 超時    | 1.21×       |
 | 4.00 MB  | 超時（超過 15 秒）               | 88.3 ms             | 101.7 ms                | 超時    | 1.15×       |
+
+在 Apple Silicon Mac 的 Node.js 26 以 v2 對比 markdown-it 15.0.3，範圍 4 KB 到 40 MB：將 `bench/sample.md` 重複放大到各尺寸，每個函式庫與尺寸各自在獨立程序中執行，取最多 50 次、累計至少一秒的中位數。執行 `npm run bench` 可重現；語法差異與並排渲染見[與 markdown-it 比較](https://nanomd.pardn.io/zh/vs-markdown-it)。
+
+| 文件大小 | v2 `Parse().html()` | markdown-it `md.render()` | markdown-it / v2 |
+| --- | --- | --- | --- |
+| 4 KB | 0.17 ms | 0.32 ms | 1.83× |
+| 40 KB | 1.56 ms | 2.49 ms | 1.60× |
+| 400 KB | 17.0 ms | 29.1 ms | 1.71× |
+| 4 MB | 176 ms | 314 ms | 1.78× |
+| 40 MB | 1.90 s | 3.36 s | 1.77× |
 
 ## Chrome 擴充功能
 

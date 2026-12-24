@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MDParser</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --border: #d9dee3;
+        --text: #1d2329;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #14171a;
+          --border: #2e353b;
+          --text: #e3e7ea;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          "Noto Sans TC",
+          sans-serif;
+      }
+      main {
+        display: flex;
+        height: 100vh;
+      }
+      main > section {
+        position: relative;
+        width: 50%;
+        min-width: 0;
+        overflow: auto;
+      }
+      #input {
+        display: block;
+        width: 100%;
+        height: 100%;
+        padding: 16px;
+        border: 0;
+        border-right: 1px solid var(--border);
+        resize: none;
+        outline: none;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          13px/1.6 ui-monospace,
+          SFMono-Regular,
+          Menlo,
+          monospace;
+      }
+      @media (max-width: 720px) {
+        main {
+          flex-direction: column;
+          height: auto;
+        }
+        main > section {
+          width: 100%;
+        }
+        main > section:first-child {
+          height: 50vh;
+        }
+        #input {
+          border-right: 0;
+          border-bottom: 1px solid var(--border);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section><textarea id="input" spellcheck="false"></textarea></section>
+      <section><div id="preview" class="nanomd"></div></section>
+    </main>
+    <script>
+      const sample = `# 標題 H1 *(1)*
+## 標題 H2 _(1)_
+### 標題 ~~H3~~
+#### 標題 ==H4==
+##### 標題 H5
+###### 標題 H6
+
+## 結尾 # 序列會移除 ##
+### 結尾 # 前無空白保留 C#
+
+標題 H1^(2)^
+===
+
+標題 H2~(2)~
+---
+
+## 行內樣式
+
+行內：**粗體**、__粗體__、*斜體*、_斜體_、***粗斜體***、___粗斜體___、~~刪除~~、==標記==、H~2~O、x^2^、\`code\`
+
+跳脫字元：\\*不是斜體\\*、\\_\\_不是粗體\\_\\_、\\\`不是程式碼\\\`、\\[不是連結\\](https://a.com)、\\\\ 反斜線本身
+
+不轉換：snake_case_name、__init__x、2^10 and 3^ x、\`a*b*c\`
+
+多反引號行內程式碼：\`\`\`abc\`\`\`、\`\` a\`b \`\`、\`\` \`\`\` \`\`、\`\`長度不同\`、\`\`\`\` 單獨的反引號串
+
+樣式包住行內程式碼：**粗體 \`代碼\`**、*斜體 \`a*b\`*、~~刪除 \`x\`~~、==標記 \`y\`==、**a** \`c\` **b**、\`**不是粗體**\`
+
+HTML mark：<mark>**粗體**</mark>、<mark>**粗體**，後接 *斜體* 與 \`code\`</mark>、**粗體包住 <mark>標記</mark>**、\`<mark>**不是標記**</mark>\`
+
+<mark>**行首標記**</mark>：後接文字
+
+- <mark>**清單項目**</mark>：後接文字
+- [ ] 1. 任務：<mark>**先停一下**，等確認</mark>
+  - 應該看到：<mark>**巢狀項目**</mark>
+
+HTML 上下標：H<sub>**2**</sub>O、x<sup>*n*+1</sup>、**x<sup>2</sup>**、==H<sub>2</sub>O==、~~a<sup>b</sup>~~、註<sup>[連結](https://nanomd.pardn.io)</sup>
+
+HTML 行內標籤：<b>*粗斜*</b>、<strong>\`code\`</strong>、<em>**粗斜**</em>、<i>==標記==</i>、<del>**刪除**</del>、<s>*刪除*</s>、<u>**底線**</u>、<ins>*插入*</ins>、<kbd>**Ctrl**</kbd>、<small>**小字**</small>、<small>附註文字，含 **粗體** 與 *斜體*</small>
+
+HTML 標籤巢狀：<b><i>粗斜</i></b>、<mark>a <sup>**b**</sup> c</mark>、<b>外 <b>內</b> 外</b>、[H<sub>2</sub>O 連結](https://nanomd.pardn.io)、<SUP>大寫</SUP>
+
+<sup>**行首上標**</sup> 後接 *斜體*
+
+<sub>**含其他標籤**時整行維持 <a href="https://nanomd.pardn.io">raw HTML</a></sub>
+
+維持文字：\`<sup>**x**</sup>\`、<sup>沒有結尾 **粗體**、\\<sup>跳脫\\</sup>
+
+| HTML | 混用 |
+| --- | --- |
+| x<sup>**2**</sup> | <kbd>**Ctrl**</kbd> + <kbd>C</kbd> |
+
+## 段落與換行
+
+段落合併：相鄰的兩行
+會併成同一段，以軟換行連接
+
+下方連續三個空行只輸出一個 break
+
+
+
+緊接在合併後的 break 之後
+
+## 長文與行高
+
+NanoMD 是一個輕量的 Markdown 解析器，目標是在瀏覽器與 Node.js 中以相同的規則把文字轉成 HTML。解析分成兩個階段：先以 \`parseLines\` 把整份文件切成區塊，再由 \`parseInline\` 處理每個區塊內的行內樣式，最後交給 \`renderToHTML\` 輸出。這樣的切分讓區塊判斷與行內樣式彼此獨立，新增語法時只需要改動其中一層，不會牽動另一層的行為。
+
+段落之間保留固定的間距，同一段落內的長句則依容器寬度自動換行。當一行文字中夾雜 \`inline code\`、**粗體**、[連結](https://nanomd.pardn.io) 或 ==標記== 時，行高必須足以容納這些元素的外框，否則上下兩行的程式碼背景會互相貼合，閱讀時難以分辨每一行的起點與終點。English sentences mixed with 中文內容 should keep the same rhythm, so that a paragraph like this one reads comfortably whether it wraps after three lines or after ten.
+
+最後一段用來確認段落與清單、表格之間的銜接：當段落後面緊接其他區塊時，間距應與段落之間一致，不因區塊類型不同而忽大忽小。若在窄螢幕上閱讀，這段文字會換成更多行，此時行高的差異會更加明顯。
+
+多行儲存格（長文換行、行內程式碼、br）：
+
+| Method | Path | 說明 |
+|---|---|---|
+| \`GET\` | \`/v1/models/*id\` | 讀取單一已註冊模型；未知 id 回 404 並帶 OpenAI 的 \`model_not_found\` 錯誤 |
+| \`POST\` | \`/v1/model\` | **local** — 模型路由集中在一個物件：\`dispatcher\`、\`dispatcher_beta\`、\`summary\`、\`image\`、\`stt\`、\`tts\`，讀取時另附 \`image_options\`、\`image_providers\` 與 \`audio_providers\`。欄位分兩種值：\`dispatcher\`、\`summary\`、\`stt\`、\`tts\` 填模型名（\`prefix@model\`）—— 其中 \`stt\` 與 \`tts\` 取自 \`GET /v1/model/audio\`，不是 session 模型註冊表。\`POST\` 為部分更新——未帶到（或 \`null\`）的欄位不動，\`""\` 清除，\`image\` 另接受 \`off\` 作為 \`""\` 的別名 |
+| \`POST\` | \`/v1/model/priority\` | **local** — 已註冊模型的 fallback 順序：被選中的模型失敗後，其餘模型由上而下嘗試。<br>\`GET\` 回傳 \`models\`（依序的模型名）、\`tiers\`（\`model_tag\` map，模型 → tier）與 \`tier_options\`。<br>\`POST\` \`{models}\` 把列出的模型依序移到最前，其餘接在後面；未知模型名回 400 |
+
+## 連結與路徑
+
+連結：[NanoMD](https://nanomd.pardn.io)、裸網址 https://github.com/pardnchiu/NanoMD。
+
+樣式包住裸網址：**https://nanomd.pardn.io**、~~https://github.com~~、*https://nanomd.pardn.io*、_https://github.com_
+
+路徑：~/Desktop/test.md、/Users/pardn/a/b.go、\`/tmp/demo.png\`
+
+非 ASCII 路徑：/Users/pardn/Desktop/截圖2026-10-19凌晨1.03.32.png、~/문서/보고서.md、/Users/pardn/ドキュメント/メモ.txt
+
+YouTube：[Me at the zoo](https://www.youtube.com/watch?v=jNQXAC9IVRw)
+
+YouTube 裸網址：https://youtu.be/jNQXAC9IVRw
+
+角括號自動連結：<https://nanomd.pardn.io>、<https://github.com/pardnchiu/NanoMD>
+
+Vimeo：[The New Vimeo Player](https://vimeo.com/76979871)
+
+相對路徑連結：[同目錄](./other.md)、[上層](../README.md)、[根目錄](/docs/a.md)、[錨點](#md-fn-1)、[不接受 javascript:](javascript:alert(1))
+
+連結內含圖片與行內程式碼：[![Awesome Go](https://awesome.re/mentioned-badge.svg)](https://github.com/avelino/awesome-go)、[文字 ![dog](https://nanomd.pardn.io/static/image/dog-7128749_640.jpg)(x20) 圖文混排](https://nanomd.pardn.io)、[\`Parse()\`](https://nanomd.pardn.io/parser-api)、[公式 $E=mc^2$](https://nanomd.pardn.io/syntax-inline)
+
+參照式連結內含圖片（有定義應為可點擊圖片，未定義應保留原文與圖片）：[![Awesome Go](https://awesome.re/mentioned-badge.svg)][awesome]、[\`code\` 參照][awesome]、[![dog](https://nanomd.pardn.io/static/image/dog-7128749_640.jpg)(x20)][missing]
+
+[awesome]: https://github.com/avelino/awesome-go "Awesome Go"
+
+清單項目內的連結徽章（README 專案清單寫法，徽章應為可點擊圖片）：
+
+- **[go-scheduler](https://go-scheduler.pardn.io)** — SCHEDULE TASKS WITH CRON EXPRESSIONS [![Awesome Go](https://awesome.re/mentioned-badge.svg)](https://github.com/avelino/awesome-go)
+- **[go-jwt](https://go-jwt.pardn.io)** — ECDSA JWT [![Awesome Go](https://awesome.re/mentioned-badge.svg)](https://github.com/avelino/awesome-go)
+
+mailto／tel 連結（原頁開啟）：[dev@pardn.io](mailto:dev@pardn.io)、[撥號](tel:+886-2-1234-5678)、[參照 mailto][mail]
+
+參照式連結：[NanoMD][nanomd]、[大小寫不同][NANOMD]、[帶標題][gh]、[相對路徑][rel]、**[粗體包住][nanomd]**、[沒有定義][missing]
+
+[nanomd]: https://nanomd.pardn.io
+[gh]: https://github.com/pardnchiu/NanoMD "GitHub 原始碼"
+[mail]: mailto:dev@pardn.io
+[rel]: ./other.md
+
+連結標題：[NanoMD](https://nanomd.pardn.io "NanoMD 文件站")、[GitHub](https://github.com/pardnchiu/NanoMD '單引號標題')
+
+## 圖片與影片
+
+圖片：![小狗](../wiki-worker/public/static/image/dog-7128749_640.jpg "小狗")
+
+圖片尺寸：![小狗](../wiki-worker/public/static/image/dog-7128749_640.jpg)(300x200)
+
+只設寬度：![小狗](../wiki-worker/public/static/image/dog-7128749_640.jpg)(50%x)
+
+只設高度：![小狗](../wiki-worker/public/static/image/dog-7128749_640.jpg)(x120)
+
+正方形：![小狗](../wiki-worker/public/static/image/dog-7128749_640.jpg)(120) 只給一個值時寬高相同
+
+影片：![影片](../wiki-worker/public/static/image/233867_tiny.mp4 "影片標題")(320x)
+
+## Hashtag
+
+Hashtag：#nanomd #中文標籤 ＃全形 #123、**#粗體包住**
+
+不轉換 hashtag：a#b、&#123;、https://nanomd.pardn.io/#frag、\`#code\`、\\#跳脫、[連結文字 #x](https://nanomd.pardn.io)
+
+## 引言與提示框
+
+> 引言第一行
+> 引言第二行 **粗體**
+>> 引言第三行，內引言 **粗體**
+
+> [!NOTE]
+> 提示：使用者略讀時也該知道的資訊。
+
+> [!TIP]
+> 建議：讓事情更順利的做法，支援 **粗體** 與 \`code\`。
+
+> [!IMPORTANT]
+> 重要：達成目標必須知道的資訊。
+>
+> - 可包含清單
+> - 第二項
+
+> [!WARNING]
+> 警告：需要立即注意以避免問題。
+
+> [!CAUTION]
+> 注意：某些操作可能帶來負面後果。
+
+不轉換成提示框（只有標記、標記後同行有文字、巢狀在引言內）：
+
+> [!NOTE]
+
+> [!TIP] 同一行的文字
+
+> 外層引言
+>> [!WARNING]
+>> 巢狀引言內的標記
+
+## 清單
+
+- 項目一
+- 項目二
+  - 巢狀項目
+- 項目三
+
+1. 第一
+2. 第二
+
+起始編號（從 3 開始）：
+
+3. 第三
+4. 第四
+
+- [ ] 待辦事項
+- [x] 已完成事項
+- [X] 大寫 X 也算完成
+
+待辦事項內的巢狀清單（子清單應換行並與一般巢狀清單同樣縮排，勾選框與文字同一行）：
+
+- [x] 已完成事項
+- [ ] 待辦事項
+  - 巢狀項目
+  - [ ] 巢狀待辦
+    1. 更深的有序項目
+- [ ] 最後一項待辦
+
+巢狀清單符號（ul：disc → circle → square → + → - → >）：
+
+- 第一層
+	- 第二層
+		- 第三層
+			- 第四層
+				- 第五層
+					- 第六層
+
+巢狀清單符號（ol：decimal → upper-alpha → lower-alpha → upper-roman → lower-roman → >）：
+
+1. 第一層
+	1. 第二層
+		1. 第三層
+			1. 第四層
+				1. 第五層
+					1. 第六層
+
+混合巢狀（不同類型各自從第一層符號開始）：
+
+1. 有序
+	- 無序
+		1. 有序
+- 無序
+	1. 有序
+		- 無序
+
+indent（tab 寬度）：下方巢狀項目以一個 tab 縮排，indent 為 4 時巢狀；改成 2 會斷成兩個清單
+
+1.  有序項目，內容從第 4 欄開始
+	- tab 縮排的巢狀項目
+
+## 表格
+
+| 欄位 | 說明 |
+|:---|---:|
+| a | **粗體** |
+| b | \`code\` |
+
+超出寬度的表格（外層水平捲動）：
+
+| 參數 | 型別 | 預設值 | 說明 | 範例 | 備註 |
+|---|---|---|---|---|---|
+| \`hashtagEndpoint\` | \`string\` | \`""\` | 設定後 #tag 轉為連結，必須包含 {tag} 佔位符 | \`https://github.com/topics/{tag}\` | 未設定時 #tag 維持純文字輸出 |
+| \`fileEndpoint\` | \`string\` | \`""\` | 設定後檔案路徑轉為可點擊連結，必須包含 {filepath} 佔位符 | \`/api/open?path={filepath}\` | 點擊時以 fetch 呼叫，不跳轉頁面 |
+| \`indent\` | \`number\` | \`4\` | 巢狀清單的 tab 寬度，必須為正整數，否則回到預設值 | \`2\` | 影響清單巢狀判斷與程式碼區塊縮排 |
+
+儲存格最大寬度 40rem（超過即換行）：
+
+| 按鍵 | 作用 |
+|---|---|
+| \`Shift+Tab\` | 切換 fast mode |
+| \`Ctrl+X\` | 切換 \`CLAUDE.md\` / \`AGENTS.md\` 注入（啟動時為關閉）。開啟且工作目錄有其中一個檔案時，模式列顯示 \`[CLAUDE.md]\` 或 \`[AGENTS.md]\`，該檔加入每輪的 context；兩者皆有時採用 \`CLAUDE.md\`，這一格會在 40rem 處換行 |
+
+表格內的 br：
+
+| 日期 | 紀錄 |
+|---|---|
+| 2026 | 2026-02-27 [LLM-driven agent routing](https://nanomd.pardn.io)<br>2026-03-10 configurable dispatcher<BR/>2026-04-15 strengthen tier routing<br />2026-06-10 tiered routing |
+
+段落內的 br：第一行<br>第二行<br/>第三行；跳脫 \\<br> 與行內程式碼 \`<br>\` 維持文字
+
+## 區塊判斷與分隔線
+
+含 | 但不是表格的行，照常判斷其他區塊：
+
+# 標題 A | B
+
+> 引用 a | b
+
+***
+
+- - -
+
+___
+
+## 程式碼區塊
+
+\`\`\`js
+const a = "<b>不轉換</b>";
+\`\`\`
+
+~~~js
+const b = "~~~ 也是程式碼區塊";
+~~~
+
+~~~md
+~~~ 內可原樣放 \`\`\`，只有 ~~~ 能結束
+\`\`\`js
+const c = 1;
+\`\`\`
+~~~
+
+\`\`\`\`md
+外層 4 個反引號，內層 \`\`\` 不會提早結束
+\`\`\`chartjs
+{ "type": "bar" }
+\`\`\`
+\`\`\`\`
+
+\`\`\`
+結尾可用更多反引號
+\`\`\`\`\`
+
+- 清單項目
+~~~
+清單後緊接 ~~~ 不會被併入項目
+~~~
+
+## 語法上色（highlight.js）
+
+跨行註解與字串（拆回每行後顏色要延續）：
+
+\`\`\`js
+/* 跨行註解
+   第二行仍是註解色 */
+const name = "nanomd";
+const tpl = \`第一行 \${name}
+第二行仍是字串色\`;
+export default function greet(user = {}) {
+  return user?.name ?? 42;
+}
+\`\`\`
+
+\`\`\`ts
+interface User {
+  id: number;
+  name?: string;
+}
+type Handler<T> = (value: T) => Promise<void>;
+enum Mode { Light = "light", Dark = "dark" }
+const users: User[] = [{ id: 1 }];
+\`\`\`
+
+\`\`\`typescript
+abstract class Shape {
+  constructor(protected readonly size: number) {}
+  abstract area(): number;
+}
+\`\`\`
+
+\`\`\`python
+from dataclasses import dataclass
+
+@dataclass
+class Point:
+    x: float = 0.0
+    y: float = 0.0
+
+def distance(a: Point, b: Point) -> float:
+    """跨行
+    docstring"""
+    return ((a.x - b.x) ** 2 + (a.y - b.y) ** 2) ** 0.5
+\`\`\`
+
+\`\`\`go
+package main
+
+import (
+	"fmt"
+	"net/http"
+)
+
+func handler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "[Invalid] method", http.StatusMethodNotAllowed)
+		return
+	}
+	fmt.Fprintf(w, \`raw
+string %d\`, 200)
+}
+\`\`\`
+
+\`\`\`rust
+#[derive(Debug, Clone)]
+struct Token<'a> {
+    text: &'a str,
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let tokens: Vec<Token> = vec![Token { text: "a" }];
+    println!("{:?}", tokens);
+    Ok(())
+}
+\`\`\`
+
+\`\`\`java
+public final class App {
+    @Override
+    public String toString() {
+        return String.format("App<%d>", 1);
+    }
+}
+\`\`\`
+
+\`\`\`kotlin
+data class User(val id: Int, val name: String? = null)
+
+fun main() {
+    val user = User(1)
+    println("name = \${user.name ?: "unknown"}")
+}
+\`\`\`
+
+\`\`\`swift
+import SwiftUI
+
+struct ContentView: View {
+    @State private var count = 0
+    var body: some View {
+        Button("Tap \\(count)") { count += 1 }
+    }
+}
+\`\`\`
+
+\`\`\`cpp
+#include <iostream>
+#include <vector>
+
+template <typename T>
+T sum(const std::vector<T>& v) {
+    T total{};
+    for (const auto& x : v) total += x;
+    return total;
+}
+\`\`\`
+
+\`\`\`csharp
+using System.Linq;
+
+public record User(int Id, string Name);
+
+var names = users.Where(u => u.Id > 0).Select(u => $"#{u.Name}");
+\`\`\`
+
+\`\`\`php
+<?php
+declare(strict_types=1);
+
+final class Repo {
+    public function __construct(private array $items = []) {}
+    public function find(int $id): ?array {
+        return $this->items[$id] ?? null;
+    }
+}
+\`\`\`
+
+\`\`\`ruby
+class Greeter
+  attr_reader :name
+
+  def initialize(name = "world")
+    @name = name
+  end
+
+  def greet = puts "Hello, #{name}!"
+end
+\`\`\`
+
+\`\`\`perl
+use strict;
+my %count;
+while (my $line = <STDIN>) {
+    $count{$_}++ for split /\\s+/, $line;
+}
+\`\`\`
+
+\`\`\`bash
+#!/usr/bin/env bash
+set -euo pipefail
+for f in dist/*.js; do
+  echo "size: $(wc -c < "$f") $f"
+done
+\`\`\`
+
+\`\`\`sql
+SELECT u.id, COUNT(o.id) AS orders
+FROM users u
+LEFT JOIN orders o ON o.user_id = u.id
+WHERE u.created_at >= '2026-01-01'
+GROUP BY u.id
+HAVING COUNT(o.id) > 3;
+\`\`\`
+
+\`\`\`json
+{
+  "name": "@pardnchiu/nanomd",
+  "version": "2.0.12",
+  "private": false,
+  "files": ["dist", null]
+}
+\`\`\`
+
+\`\`\`html
+<!doctype html>
+<div class="nanomd" data-mode="dark">
+  <!-- 註解 -->
+  <script src="parser.js" defer><\/script>
+</div>
+\`\`\`
+
+\`\`\`xml
+<?xml version="1.0" encoding="UTF-8"?>
+<config enabled="true">
+  <![CDATA[ raw <text> ]]>
+</config>
+\`\`\`
+
+\`\`\`css
+@media (prefers-color-scheme: dark) {
+  .nanomd pre.prettyprint > code::before {
+    color: #7aa2f7 !important;
+    margin: 0.5rem calc(100% - 2px);
+  }
+}
+\`\`\`
+
+不在 CODE_TYPES 但 hljs 認得的語言（應上色）：
+
+\`\`\`yaml
+name: build
+on:
+  push:
+    branches: [main]
+jobs:
+  test:
+    runs-on: ubuntu-latest # 註解
+\`\`\`
+
+\`\`\`diff
+- const old = 1;
++ const next = 2;
+\`\`\`
+
+hljs 不認得的語言與沒標語言（不上色）：
+
+\`\`\`unknownlang
+const a = 1;
+\`\`\`
+
+\`\`\`
+const a = 1;
+\`\`\`
+
+## 圖表與數學式
+
+\`\`\`mermaid
+flowchart LR
+  A[輸入 Markdown] --> B{是否為區塊?}
+  B -->|是| C[parseLines]
+  B -->|否| D[parseInline]
+  C --> E[renderToHTML]
+  D --> E
+\`\`\`
+
+\`\`\`mermaid
+sequenceDiagram
+  User->>Editor: 輸入文字
+  Editor->>Parser: render()
+  Parser-->>Editor: JSON
+\`\`\`
+
+\`\`\`math
+\\int_0^\\infty e^{-x^2} \\, dx = \\frac{\\sqrt{\\pi}}{2}
+\`\`\`
+
+行內數學式：$E=mc^2$、$\\frac{a}{b}$、$x_1 + x_2^{*}$、$\\{a, b\\}$、$\\frac{1}{$ 語法錯誤時顯示原文
+
+不轉換成數學式：價格 $5 與 $10、\\$跳脫\\$、\`$在程式碼內$\`、$ 前後有空白 $、$$a$$
+
+\`\`\`chartjs
+{
+  "type": "bar",
+  "data": {
+    "labels": ["Red", "Blue", "Yellow", "Green", "Purple", "Orange"],
+    "datasets": [{ "label": "# test", "data": [12, 19, 3, 5, 2, 3] }]
+  }
+}
+\`\`\`
+
+\`\`\`chartjs
+{
+  "type": "pie",
+  "data": {
+    "labels": ["A", "B", "C"],
+    "datasets": [{ "data": [30, 50, 20] }]
+  }
+}
+\`\`\`
+
+\`\`\`chartjs
+{
+  "type": "bubble",
+  "data": {
+    "datasets": [
+      { "label": "A", "data": [{ "x": 10, "y": 20, "r": 8 }, { "x": 25, "y": 35, "r": 15 }, { "x": 40, "y": 10, "r": 5 }] },
+      { "label": "B", "data": [{ "x": 15, "y": 30, "r": 10 }, { "x": 30, "y": 15, "r": 12 }, { "x": 45, "y": 40, "r": 6 }] }
+    ]
+  }
+}
+\`\`\`
+
+語言標籤需完全等於 mermaid／math／chartjs，以下皆為一般程式碼區塊：
+
+\`\`\`latex
+E = mc^2
+\`\`\`
+
+\`\`\`mathjax
+E = mc^2
+\`\`\`
+
+\`\`\`mermaid-js
+flowchart LR
+  A --> B
+\`\`\`
+
+不成立時以一般程式碼區塊輸出（mermaid 語法錯誤、math 語法錯誤、chartjs 缺 data、chartjs 未註冊的 type）：
+
+\`\`\`mermaid
+這不是 mermaid 語法
+\`\`\`
+
+\`\`\`math
+\\frac{1}{
+\`\`\`
+
+\`\`\`chartjs
+{ "type": "bar" }
+\`\`\`
+
+\`\`\`chartjs
+{ "type": "unknown", "data": { "datasets": [{ "data": [1, 2, 3] }] } }
+\`\`\`
+
+## 註腳
+
+註腳：第一個註腳[^1]、具名註腳[^note]、再次引用[^1]、大小寫不同[^NOTE]、沒有定義[^missing]、程式碼內不轉換 \`[^1]\`、跳脫 \\[^1]
+
+[^note]: 具名註腳內容，支援 **粗體**，並引用另一個註腳[^nested]
+    縮排接續的第二段
+
+[^1]: 第一個註腳的內容
+延續同一段的文字
+
+[^nested]: 由註腳內容引用的註腳
+
+[^unused]: 沒被引用的註腳不輸出
+
+## Raw HTML
+
+<div onclick="alert(1)">raw HTML（onclick 應被移除）</div>
+<a href="javascript:alert(1)">javascript: href（應被移除）</a>
+
+details 包住清單（README 摺疊區塊寫法，summary 應為標題、清單在摺疊內）：
+
+<details open>
+
+<summary>Go/AI Agent (2)</summary>
+
+- **[go-llm-router](https://go-llm-router.pardn.io)** — ONE AGENT INTERFACE FOR EVERY LLM PROVIDER
+- **[ToriiDB](https://toriidb.pardn.io)** — EMBEDDED JSON KV STORAGE
+
+</details>
+
+原始 HTML 內的換行（作者寫的 <br> 要換行，前三個徽章一行、awesome 徽章換到下一行）：
+
+<p align="center">
+<a href="https://pkg.go.dev/github.com/pardnchiu/go-jwt/core"><img src="https://img.shields.io/badge/GO-REFERENCE-blue?include_prereleases&style=for-the-badge" alt="Go Reference"></a>
+<a href="https://github.com/pardnchiu/go-jwt/releases"><img src="https://img.shields.io/github/v/tag/pardnchiu/go-jwt?include_prereleases&style=for-the-badge" alt="Release"></a>
+<a href="https://github.com/pardnchiu/go-jwt/blob/main/LICENSE"><img src="https://img.shields.io/github/license/pardnchiu/go-jwt?include_prereleases&style=for-the-badge" alt="License"></a><br>
+<a href="https://github.com/avelino/awesome-go"><img src="https://awesome.re/mentioned-badge.svg" height="32" alt="Mentioned in Awesome Go"></a>
+</p>
+
+<div>第一行<BR/>第二行<br />第三行</div>`;
+    </script>
+    <script src="./parser.js"></script>
+    <script>
+      const input = document.getElementById("input");
+      const preview = document.getElementById("preview");
+
+      MDParser.OnCopyClick((success, pre) => {
+        pre.classList.remove("success", "error");
+        pre.classList.add(success ? "success" : "error");
+        setTimeout(() => pre.classList.remove("success", "error"), 1000);
+      });
+
+      function render() {
+        preview.innerHTML = MDParser.Parse(input.value).html();
+        MDParser.Refresh(preview);
+      }
+
+      input.value = sample;
+      let renderTimer;
+      input.addEventListener("input", () => {
+        clearTimeout(renderTimer);
+        renderTimer = setTimeout(render, 300);
+      });
+      render();
+      MDParser.Init({ enable: { mermaid: true, latex: true, highlight: true, chartjs: true }, hashtagEndpoint: "https://github.com/topics/{tag}" })
+        .then(render)
+        .catch((err) => console.error(err));
+    </script>
+  </body>
+</html>

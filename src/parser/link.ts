@@ -1,3 +1,4 @@
+import { MaskInlineHTML } from "./inline";
 import {
   REGEX_MD_FILE_PATH_TRAILING,
   REGEX_MD_BR,
@@ -47,7 +48,7 @@ export function ParseLink(text: string): { mask: string; links: InlineNode[] } {
     .replace(/\u0000/g, "")
     .replace(REGEX_MD_CODE_INLINE, (_, __: string, value: string) => {
       const code = value.startsWith(" ") && value.endsWith(" ") && /[^ ]/.test(value) ? value.slice(1, -1) : value;
-      links.push(REGEX_MD_FILE_PATH.test(code) ? { type: "link", href: code, tag: "file", children: [{ type: "text", value: code }] } : { type: "code", value: code });
+      links.push(REGEX_MD_FILE_PATH.test(code) ? { type: "link", href: code, tag: "file", children: [{ type: "code", value: code }] } : { type: "code", value: code });
       return `\u0000${links.length - 1}\u0000`;
     })
     .replace(REGEX_MD_MATH_INLINE, (_, value: string) => {
@@ -110,13 +111,13 @@ function parseMeta(meta: Link, links: InlineNode[]): { node: InlineNode; trail: 
   if (meta.ref !== undefined && meta.refLabel !== undefined) {
     const children = RestoreLinks(meta.refLabel, links);
     const label = children.map((child) => ("value" in child ? child.value : child.type === "link" ? child.children.map((c) => ("value" in c ? c.value : "")).join("") : "")).join("");
-    return { node: { type: "linkRef", label, ref: meta.ref, children }, trail: "" };
+    return { node: { type: "linkRef", label, ref: meta.ref, children: RestoreLinks(MaskInlineHTML(meta.refLabel, links), links) }, trail: "" };
   }
 
   // * note: [](http://abc.de) fall back to bare link parse, not bug
   if (meta.href !== undefined && meta.label !== undefined) {
     return {
-      node: linkNode(meta.href, RestoreLinks(meta.label, links), meta.linkTitle),
+      node: linkNode(meta.href, RestoreLinks(MaskInlineHTML(meta.label, links), links), meta.linkTitle),
       trail: "",
     };
   }

@@ -613,6 +613,32 @@
   font-size: smaller;
 }
 
+.nanomd ins {
+  text-decoration: underline;
+  text-decoration-color: var(--alert-tip);
+  text-underline-offset: 0.2em;
+}
+
+.nanomd kbd {
+  display: inline-block;
+  width: auto;
+  padding: 0.2em 0.45em;
+  border: 1px solid var(--gray-2);
+  border-bottom-width: 2px;
+  border-radius: 0.375rem;
+  background: var(--gray);
+  color: var(--text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8em;
+  line-height: 1.2;
+  vertical-align: middle;
+}
+
+.nanomd small {
+  color: var(--gray-3);
+  font-size: 0.8em;
+}
+
 .nanomd .md-img {
   width: auto;
   max-width: 100%;

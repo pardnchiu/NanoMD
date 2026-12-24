@@ -1,10 +1,26 @@
 import { ParseLink, RestoreLinks } from "./link";
-import { MD_INLINE_TYPES, REGEX_MD_INLINE } from "./regex";
+import { HTML_INLINE_TYPES, MD_INLINE_TYPES, REGEX_HTML_INLINE, REGEX_MD_INLINE } from "./regex";
 import type { InlineNode, MarkType } from "./types";
 
 export function ParseInline(text: string): InlineNode[] {
-  const { mask: masked, links } = ParseLink(text);
+  const { mask, links } = ParseLink(text);
+  return parseStyle(MaskInlineHTML(mask, links), links);
+}
 
+export function MaskInlineHTML(text: string, links: InlineNode[]): string {
+  let masked = text;
+  let previous: string;
+  do {
+    previous = masked;
+    masked = previous.replace(REGEX_HTML_INLINE, (_, tag: string, value: string) => {
+      links.push({ type: HTML_INLINE_TYPES[tag.toLowerCase()], children: parseStyle(MaskInlineHTML(value, links), links) });
+      return `\u0000${links.length - 1}\u0000`;
+    });
+  } while (masked !== previous);
+  return masked;
+}
+
+function parseStyle(masked: string, links: InlineNode[]): InlineNode[] {
   const domMap: InlineNode[] = [];
   let last = 0;
   let match: RegExpExecArray | null;

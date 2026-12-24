@@ -82,6 +82,8 @@ Block elements use fixed `rem` sizes, so they stay the same whatever font size t
 | `del`, `b`, `strong`, `i`, `em`, `mark` | Inherit their parent |
 | `sub`, `sup` | `smaller`, relative to their parent |
 
+`.nanomd` also sets `text-size-adjust: 100%`, so mobile browsers such as iOS Safari do not enlarge text inside blocks wider than the screen, for example a table that scrolls sideways. Pinch zoom and the system text size still apply.
+
 The container below sets `font-size:20px`; the paragraph, bold text and `sub` follow it while the list, blockquote, table and footnotes keep their fixed sizes.
 
 ```demo

@@ -1,6 +1,27 @@
 import type { MarkType } from "./types";
 
-export const REGEX_HTML_DOM = /^\s*<\/?[A-Za-z][A-Za-z0-9-]*(?:\s[^<>]*)?\/?>/;
+export const HTML_INLINE_TYPES: Record<string, MarkType> = {
+  b: "b",
+  strong: "b",
+  em: "em",
+  i: "em",
+  del: "del",
+  s: "del",
+  mark: "mark",
+  sub: "sub",
+  sup: "sup",
+  u: "u",
+  ins: "ins",
+  kbd: "kbd",
+  small: "small",
+};
+const HTML_INLINE_TAGS = Object.keys(HTML_INLINE_TYPES).join("|");
+export const REGEX_HTML_INLINE = new RegExp(`<(${HTML_INLINE_TAGS})>((?:(?!<\\1>).)+?)<\\/\\1>`, "gi");
+export const REGEX_HTML_DOM = new RegExp(
+  `^(?!(?!.*<\\/?(?!(?:${HTML_INLINE_TAGS}|br)\\s*\\/?>)[a-z][a-z0-9-]*[\\s/>])\\s*<(${HTML_INLINE_TAGS})>.+?<\\/\\1>)` +
+    "\\s*<\\/?[a-z][a-z0-9-]*(?:\\s[^<>]*)?\\/?>",
+  "i",
+);
 export const REGEX_MD_CODE_BLOCK = /^(`{3,}(?=[^`]*$)|~{3,})(\S*)$/; // * let 3+ `/~, for ` inside, prevent ```abc``` single foramt wrong
 export const REGEX_MD_CODE_FENCE = /^\s*(```|~~~)/;
 export const REGEX_MD_CODE_INLINE = /(?<![\\`])(`+)(?!`)(.+?)(?<!`)\1(?!`)/g; // * prevent \` or ``a`, need same number of ` on start and close

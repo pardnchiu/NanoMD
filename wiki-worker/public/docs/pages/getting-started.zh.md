@@ -15,7 +15,7 @@
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.15/dist/parser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.16/dist/parser.js"></script>
 ```
 
 載入後提供全域 `MDParser`，並自動在 `<head>` 插入同目錄的 `parser.css`。

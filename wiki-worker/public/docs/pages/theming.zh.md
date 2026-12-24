@@ -82,6 +82,8 @@ NanoMD 的樣式都限定在 `.nanomd` 容器內；本頁說明樣式如何載�
 | `del`、`b`、`strong`、`i`、`em`、`mark` | 繼承父層 |
 | `sub`、`sup` | `smaller`，相對於父層 |
 
+`.nanomd` 另外設定 `text-size-adjust: 100%`，iOS Safari 等手機瀏覽器不會放大比螢幕寬的區塊內的文字，例如可橫向捲動的表格；雙指縮放與系統字級設定仍然有效。
+
 下方容器設定 `font-size:20px`；段落、粗體與 `sub` 跟著變大，清單、引言、表格與註腳維持固定字級。
 
 ```demo

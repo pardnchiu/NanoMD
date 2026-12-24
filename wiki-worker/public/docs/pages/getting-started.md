@@ -15,7 +15,7 @@ This page installs NanoMD and renders a first piece of Markdown to HTML in the b
 ### CDN
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.15/dist/parser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@pardnchiu/nanomd@2.0.16/dist/parser.js"></script>
 ```
 
 The script exposes a global `MDParser` and inserts `parser.css` from the same directory into `<head>`.

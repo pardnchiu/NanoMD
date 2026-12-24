@@ -1,4 +1,6 @@
 import type { MarkType } from "./types";
+export declare const HTML_INLINE_TYPES: Record<string, MarkType>;
+export declare const REGEX_HTML_INLINE: RegExp;
 export declare const REGEX_HTML_DOM: RegExp;
 export declare const REGEX_MD_CODE_BLOCK: RegExp;
 export declare const REGEX_MD_CODE_FENCE: RegExp;

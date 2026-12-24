@@ -145,7 +145,7 @@ export interface Footnote {
 export type BlockquoteTag = "note" | "tip" | "important" | "warning" | "caution";
 export type TableAlign = "left" | "center" | "right";
 export type LinkTag = "youtube" | "vimeo" | "file" | "image" | "video" | "hashtag";
-export type MarkType = "b" | "em" | "del" | "mark" | "sub" | "sup";
+export type MarkType = "b" | "em" | "del" | "mark" | "sub" | "sup" | "u" | "ins" | "kbd" | "small";
 export interface AST {
     html(): string;
     json(): BlockNode[];
