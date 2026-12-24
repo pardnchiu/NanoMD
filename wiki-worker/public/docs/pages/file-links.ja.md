@@ -22,7 +22,7 @@ MDParser.Init({ fileEndpoint: "http://localhost:3000/v1/file/open?path={filepath
 | 項目 | ルール |
 |---|---|
 | `{filepath}` | クリック時に `encodeURIComponent(path)` に置き換えられます。複数回書けます |
-| 未設定 | パスはリンクのないプレーンテキストとして表示されます |
+| 未設定 | パスはリンクのないプレーンテキストとして表示されます。コードスパン内のパスは `<code>` のまま残ります |
 | 文字列でない、または `{filepath}` がない | `[Invalid] fileEndpoint: must be a string containing {filepath}` をログに出力し、未設定として扱います |
 | 出力 | `<a class="md-link md-file-link" data-path="...">` |
 | クリック | `Refresh()` がバインドした後、`fetch()` が置き換え後の URL を呼び出します |

@@ -22,7 +22,7 @@ MDParser.Init({ fileEndpoint: "http://localhost:3000/v1/file/open?path={filepath
 | 항목 | 규칙 |
 |---|---|
 | `{filepath}` | 클릭 시 `encodeURIComponent(path)`로 치환됩니다. 여러 번 나타나도 됩니다 |
-| 미설정 | 경로는 링크 없는 일반 텍스트로 렌더링됩니다 |
+| 미설정 | 경로는 링크 없는 일반 텍스트로 렌더링됩니다. 코드 스팬 안의 경로는 `<code>`를 유지합니다 |
 | 문자열이 아니거나 `{filepath}`가 없음 | `[Invalid] fileEndpoint: must be a string containing {filepath}`를 로그에 출력하고 미설정으로 취급합니다 |
 | 출력 | `<a class="md-link md-file-link" data-path="...">` |
 | 클릭 | `Refresh()`가 바인딩한 뒤 `fetch()`로 치환된 URL을 호출합니다 |

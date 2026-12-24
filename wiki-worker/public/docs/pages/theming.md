@@ -50,12 +50,12 @@ A second copy of `parser.js` with `data-nanomd-css="off"` adds no stylesheet; th
 |---|---|
 | `--text`, `--text-color`, `--ink` | Body text, alert text, bold and table text |
 | `--accent` | Links, blockquote border, footnote references |
-| `--gray`, `--gray-2`, `--gray-3` | Striped table rows and code span background, borders, secondary text |
+| `--gray`, `--gray-2`, `--gray-3` | Striped table rows and code span and `<kbd>` background, borders, secondary text and `<small>` |
 | `--code-bg`, `--code-hover` | Code block background, hover background |
 | `--code-success`, `--code-error` | Code background after a successful or failed copy |
 | `--copy-bg` | Copy button background |
 | `--mark` | `==mark==` background |
-| `--alert-note`, `--alert-tip`, `--alert-important`, `--alert-warning`, `--alert-caution` | Colors of the five alerts |
+| `--alert-note`, `--alert-tip`, `--alert-important`, `--alert-warning`, `--alert-caution` | Colors of the five alerts; `--alert-tip` also colors the `<ins>` underline |
 
 ```demo
 <div id="out" class="nanomd" data-mode="dark" style="--accent:#e11d48;--mark:#f59e0b;padding:16px">
@@ -81,6 +81,7 @@ Block elements use fixed `rem` sizes, so they stay the same whatever font size t
 | Paragraphs `md-line` | Inherit the font size of `.nanomd` |
 | `del`, `b`, `strong`, `i`, `em`, `mark` | Inherit their parent |
 | `sub`, `sup` | `smaller`, relative to their parent |
+| `kbd`, `small` | `0.8em`, relative to their parent |
 
 `.nanomd` also sets `text-size-adjust: 100%`, so mobile browsers such as iOS Safari do not enlarge text inside blocks wider than the screen, for example a table that scrolls sideways. Pinch zoom and the system text size still apply.
 

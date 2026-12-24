@@ -50,12 +50,12 @@ NanoMD 的樣式都限定在 `.nanomd` 容器內；本頁說明樣式如何載�
 |---|---|
 | `--text`、`--text-color`、`--ink` | 內文、提示框內文、粗體與表格文字 |
 | `--accent` | 連結、引言邊框、註腳引用 |
-| `--gray`、`--gray-2`、`--gray-3` | 表格斑馬列與行內程式碼底色、框線、次要文字 |
+| `--gray`、`--gray-2`、`--gray-3` | 表格斑馬列與行內程式碼、`<kbd>` 底色、框線、次要文字與 `<small>` |
 | `--code-bg`、`--code-hover` | 程式碼區塊底色、滑過底色 |
 | `--code-success`、`--code-error` | 複製成功、失敗時的程式碼底色 |
 | `--copy-bg` | 複製按鈕底色 |
 | `--mark` | `==標記==` 底色 |
-| `--alert-note`、`--alert-tip`、`--alert-important`、`--alert-warning`、`--alert-caution` | 五種提示框的顏色 |
+| `--alert-note`、`--alert-tip`、`--alert-important`、`--alert-warning`、`--alert-caution` | 五種提示框的顏色；`--alert-tip` 也用於 `<ins>` 底線 |
 
 ```demo
 <div id="out" class="nanomd" data-mode="dark" style="--accent:#e11d48;--mark:#f59e0b;padding:16px">
@@ -81,6 +81,7 @@ NanoMD 的樣式都限定在 `.nanomd` 容器內；本頁說明樣式如何載�
 | 段落 `md-line` | 沿用 `.nanomd` 的字級 |
 | `del`、`b`、`strong`、`i`、`em`、`mark` | 繼承父層 |
 | `sub`、`sup` | `smaller`，相對於父層 |
+| `kbd`、`small` | `0.8em`，相對於父層 |
 
 `.nanomd` 另外設定 `text-size-adjust: 100%`，iOS Safari 等手機瀏覽器不會放大比螢幕寬的區塊內的文字，例如可橫向捲動的表格；雙指縮放與系統字級設定仍然有效。
 

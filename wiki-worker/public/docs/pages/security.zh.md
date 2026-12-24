@@ -8,6 +8,8 @@
 |---|---|
 | 文字、行內程式碼、數學式、程式碼區塊 | `&`、`<` 轉為實體 |
 | 屬性（`href`、`src`、`title`、`alt`、`data-*`、語言標籤） | `&`、`<`、`"` 轉為實體 |
+| 不帶屬性的行內 HTML 標籤，如 `<sup>...</sup>` | 輸出為標籤，內容照常跳脫，見 [HTML 標籤](/zh/syntax-inline) |
+| 行中的其他 HTML 標籤 | 輸出為文字 |
 
 AST 保留原文，跳脫只發生在 `html()`；自行渲染 AST 的程式需自行跳脫。
 
@@ -44,7 +46,7 @@ raw HTML 行的事件屬性與 `javascript:` 網址會被移除。
 <div onclick="alert(1)">raw HTML (onclick removed)</div>
 <a href="javascript:alert(1)">javascript: href (removed)</a>
 
-[x](javascript:alert(1)) stays text, and <b> in text is escaped
+[x](javascript:alert(1)) stays text, and an unpaired <b> in text is escaped
 </script>
 <script>
   const out = document.getElementById("out");

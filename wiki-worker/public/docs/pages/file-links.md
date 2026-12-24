@@ -22,7 +22,7 @@ MDParser.Init({ fileEndpoint: "http://localhost:3000/v1/file/open?path={filepath
 | Item | Rule |
 |---|---|
 | `{filepath}` | Replaced with `encodeURIComponent(path)` on click; may appear more than once |
-| Unset | Paths render as plain text with no link |
+| Unset | Paths render as plain text with no link; a path written in a code span keeps its `<code>` |
 | Not a string, or missing `{filepath}` | Logs `[Invalid] fileEndpoint: must be a string containing {filepath}` and is treated as unset |
 | Output | `<a class="md-link md-file-link" data-path="...">` |
 | Click | Once `Refresh()` binds it, `fetch()` calls the replaced URL |

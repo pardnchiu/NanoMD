@@ -60,7 +60,7 @@ await MDParser.Init(
 - `enable.mermaid` / `latex` / `highlight` / `chartjs` (default `false`): loads that library from jsDelivr. Diagrams, maths, charts and highlighting appear only when enabled and after `Refresh()`.
 - `indent` (default `4`): tab width for list nesting and footnote continuation; a non-positive or non-integer value falls back to `4`.
 - `parseHeading` (default `false`): headings render as `<span class="md-h1">`; `true` renders real `<h1 class="md-h1">`, needed for SEO, anchors and screen readers.
-- `fileEndpoint` (default `""`): must contain `{filepath}`, otherwise `[Invalid]` and ignored. Without it, file paths stay plain text.
+- `fileEndpoint` (default `""`): must contain `{filepath}`, otherwise `[Invalid]` and ignored. Without it, file paths stay plain text, and a path in a code span stays `<code>`.
 - `hashtagEndpoint` (default `""`): must contain `{tag}`, otherwise `[Invalid]` and ignored. Without it, `#tag` stays plain text.
 - The second argument overrides library URLs: `mermaidjs`, `katexjs`, `katexcss`, `highlightjs`, `chartjs`. A self-hosted KaTeX needs `fonts/` next to `katex.min.css`.
 
@@ -75,7 +75,7 @@ await MDParser.Init(
 - `- a`, `* a`, `1. a`: `ul.md-list` / `ol.md-list`; an ordered list starting at N ≠ 1 gets `start="N"`. `+` is not a list marker, and switching between `-` and `1.` starts a new list. Indent a child item to the parent's content column (2 spaces after `- `, 3 after `1. `); a tab counts as `indent` columns.
 - `- [ ] a`, `- [x] a`: `li.md-task` with a disabled checkbox.
 - A table with a `|---|` separator row: `div.md-table-wrap > table.md-table`; `:-`, `-:`, `:-:` set `text-align`.
-- A line starting with an HTML tag: kept as raw HTML (sanitized, see Security). Tags in the middle of a line are escaped as text, so `a <b>x</b>` shows the tags; use Markdown syntax there.
+- A line starting with an HTML tag: kept as raw HTML (sanitized, see Security), and Markdown on that line is not parsed. Exception: a line starting with a paired inline tag (see Inline) and containing no other tags except `<br>` is a normal paragraph.
 - Code blocks are fenced only; 4-space indented code is not supported.
 
 ## Inline
@@ -86,6 +86,7 @@ await MDParser.Init(
 - `$E=mc^2$`: inline KaTeX `span.md-math-inline`. No space right after the opening `$` or before the closing one, and no digit right after the closing `$`, so `$5 and $10` stays text.
 - `\*`, `` \` ``, `\[`, `\|`: the literal character.
 - `<br>`: `br.md-br`.
+- Inline HTML tags, paired on one line and without attributes: `<b>` / `<strong>` become `span.md-bold`, `<i>` / `<em>` become `<em>`, `<s>` / `<del>` become `<del>`; `<mark>`, `<sub>`, `<sup>`, `<u>`, `<ins>`, `<kbd>`, `<small>` stay as they are. They nest and mix with Markdown both ways: `<sup>**2**</sup>`, `**x<sup>2</sup>**`. In the middle of a line, any other tag (`<span>`, `<code>`), a tag with attributes or an unpaired tag is escaped as text.
 
 `_` and `__` do not apply inside words, so `snake_case_name` is safe; `*` does apply inside words.
 
@@ -139,4 +140,4 @@ Theme by overriding CSS variables on `.nanomd`: `--text`, `--accent`, `--code-bg
 
 ## AST
 
-`Parse(md).json()` returns plain block nodes: `text`, `heading` (`level`), `list` (`ordered`, `start?`, `children: listItem[]` with `checked?`), `table` (`align`, `tableRow` / `tableCell`), `blockquote` (`tag?`), `codeBlock` (`lang?`, `value`), `html` (`value`), `hr`, `break`, `footnotes`. Inline nodes: `text`, `code`, `math`, `link` (`href`, `tag?`: `youtube` / `vimeo` / `file` / `image` / `video` / `hashtag`, `title?`, `width?`, `height?`), `footnoteRef`, `br`, and the marks `b` / `em` / `del` / `mark` / `sub` / `sup`. The AST is output only; nothing renders an edited AST back to HTML.
+`Parse(md).json()` returns plain block nodes: `text`, `heading` (`level`), `list` (`ordered`, `start?`, `children: listItem[]` with `checked?`), `table` (`align`, `tableRow` / `tableCell`), `blockquote` (`tag?`), `codeBlock` (`lang?`, `value`), `html` (`value`), `hr`, `break`, `footnotes`. Inline nodes: `text`, `code`, `math`, `link` (`href`, `tag?`: `youtube` / `vimeo` / `file` / `image` / `video` / `hashtag`, `title?`, `width?`, `height?`), `footnoteRef`, `br`, and the marks `b` / `em` / `del` / `mark` / `sub` / `sup` / `u` / `ins` / `kbd` / `small`. The AST is output only; nothing renders an edited AST back to HTML.

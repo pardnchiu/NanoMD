@@ -1,6 +1,6 @@
 # NanoMD - 技術文件
 
-最後更新：2026-11-29
+最後更新：2026-12-24
 
 > 返回 [README](./README.zh.md)
 
@@ -57,7 +57,7 @@ npm run build:once
 | 選項 | 型別 | 預設 | 說明 |
 |---|---|---|---|
 | `indent` | `number` | `4` | tab 換算的欄寬，影響巢狀清單與程式碼區塊縮排對齊 |
-| `fileEndpoint` | `string` | `""` | 點擊檔案路徑時呼叫的網址，`{filepath}` 會替換為編碼後的路徑（如 `http://localhost:3000/v1/file/open?path={filepath}`）；未設定或缺少 `{filepath}` 時，路徑輸出為純文字 |
+| `fileEndpoint` | `string` | `""` | 點擊檔案路徑時呼叫的網址，`{filepath}` 會替換為編碼後的路徑（如 `http://localhost:3000/v1/file/open?path={filepath}`）；未設定或缺少 `{filepath}` 時，路徑輸出為純文字（行內程式碼中的路徑保留 `<code>`） |
 | `hashtagEndpoint` | `string` | `""` | `#tag` 的連結網址，`{tag}` 會替換為編碼後、不含 `#` 的標籤（如 `/tags/{tag}`）；未設定或缺少 `{tag}` 時，`#tag` 輸出為純文字 |
 | `parseHeading` | `boolean` | `false` | 為 `true` 時標題輸出為 `<h1 class="md-h1">`～`<h6 class="md-h6">`，否則輸出為 `<span class="md-h1">`～`<span class="md-h6">`；只有布林值 `true` 會啟用 |
 | `enable.mermaid` | `boolean` | `false` | 載入 Mermaid，渲染 ` ```mermaid ` 區塊 |
@@ -88,7 +88,7 @@ KaTeX 的字型以相對路徑寫在 CSS 內，自架時 `fonts/` 需與 `katex.
 | 撐滿父元素 | `data-fill="1"` 讓容器絕對定位並填滿最近的定位祖先 |
 | 依賴區塊 | mermaid／math／chartjs 未經 `Refresh` 渲染時只顯示一般程式碼區塊；渲染成功後外殼標上 `data-rendered`，改顯示圖表、公式或圖形 |
 | 表格 | 表格依內容寬度顯示，儲存格超過 `40rem` 時換行；超出容器時在 `md-table-wrap` 內水平捲動 |
-| 字級 | 標題 `1.75rem` 至 `0.875rem`；清單、引用、alert 為 `1rem`；表格與註腳區為 `0.875rem`；inline code 為 `0.875rem`（表格內 `0.75rem`）；程式碼區塊為 `0.75rem`。段落沿用 `.nanomd` 的字級；`del`、`b`、`strong`、`i`、`em`、`mark` 繼承父層；`sub`、`sup` 為 `smaller` |
+| 字級 | 標題 `1.75rem` 至 `0.875rem`；清單、引用、alert 為 `1rem`；表格與註腳區為 `0.875rem`；inline code 為 `0.875rem`（表格內 `0.75rem`）；程式碼區塊為 `0.75rem`。段落沿用 `.nanomd` 的字級；`del`、`b`、`strong`、`i`、`em`、`mark` 繼承父層；`sub`、`sup` 為 `smaller`；`kbd`、`small` 為 `0.8em` |
 | 清單 | 巢狀清單依層級切換符號：`ul` 依序為 disc、circle、square、`+`、`-`、`>`；`ol` 依序為 decimal、upper-alpha、lower-alpha、upper-roman、lower-roman、`>`；任務項目不顯示符號 |
 | 主題變數 | 在 `.nanomd` 上覆寫 `--text`、`--accent`、`--code-bg`、`--mark`、`--alert-note`... 等 CSS 變數 |
 
@@ -226,7 +226,7 @@ MDParser.OnCopyClick((success, pre) => {
 | `list` | `ordered`、`start?`、`children: ListItem[]` | `-`、`*`、`1.`；有序清單不從 1 開始時 `start` 記錄起始編號，輸出為 `<ol start="N">`；`ListItem.checked` 對應任務清單 |
 | `table` | `align`、`children: TableRow[]` | GFM 表格，含 `:---`／`:---:`／`---:` 對齊 |
 | `codeBlock` | `lang?`、`value` | ` ``` `／`~~~`（3 個以上、可巢狀）；`lang` 為 `mermaid`／`math`／`chartjs` 時另行渲染 |
-| `html` | `value` | 以 HTML 標籤開頭的行 |
+| `html` | `value` | 以 HTML 標籤開頭的行，只含行內 HTML 標籤的行除外 |
 | `hr` | — | `***`、`---`、`___` |
 | `break` | — | 空行，連續空行合併為一個 |
 | `footnotes` | `children: Footnote[]` | 文末註腳區，依首次引用順序編號 |
@@ -236,7 +236,8 @@ MDParser.OnCopyClick((success, pre) => {
 | `type` | 欄位 | 對應語法 |
 |---|---|---|
 | `text` | `value` | 純文字 |
-| `b`、`em`、`del`、`mark`、`sub`、`sup` | `children` | `**`／`__`、`*`／`_`、`~~`、`==`、`~x~`、`^x^`；`***` 為 `b` 包 `em` |
+| `b`、`em`、`del`、`mark`、`sub`、`sup` | `children` | `**`／`__`、`*`／`_`、`~~`、`==`、`~x~`、`^x^`；`***` 為 `b` 包 `em`；亦可寫成 `<b>`／`<strong>`、`<i>`／`<em>`、`<s>`／`<del>`、`<mark>`、`<sub>`、`<sup>` |
+| `u`、`ins`、`kbd`、`small` | `children` | `<u>`、`<ins>`、`<kbd>`、`<small>`；只能用 HTML 標籤 |
 | `code` | `value` | 任意長度反引號，開頭與結尾數量相同；可放在樣式內（如 `` **粗體 `code`** ``） |
 | `math` | `value` | `$...$` |
 | `link` | `href`、`tag?`、`title?`、`width?`、`height?`、`children` | 行內與參照式連結（`http(s)`、`mailto:`、`tel:`、相對路徑；其他協定如 `javascript:` 維持原文）、裸網址、`<https://...>` 自動連結（角括號不會輸出）、檔案路徑、`![]()` 圖片與影片、`#tag`；`tag` 為 `image`／`video`／`youtube`／`vimeo`／`file`／`hashtag`（`href` 為不含 `#` 的標籤） |

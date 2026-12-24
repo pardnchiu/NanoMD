@@ -1,6 +1,6 @@
 # NanoMD - アーキテクチャ
 
-最終更新：2026-12-06
+最終更新：2026-12-24
 
 > [README](./README.ja.md) に戻る
 
@@ -32,7 +32,7 @@ graph TB
         Line[現在の行] --> Blank{空行?}
         Blank -->|はい| Break[break ノード、連続する空行はまとめる]
         Blank -->|いいえ| Code[ParseCodeBlock]
-        Code --> HTML[生の HTML 行]
+        Code --> HTML[生の HTML 行、インラインタグのみの行を除く]
         HTML --> Table[ParseTableBlock]
         Table --> HR[水平線]
         HR --> Quote[ParseBlockquote アラート含む]
@@ -64,7 +64,8 @@ graph TB
         Mask --> M2[エスケープ]
         Mask --> M3["脚注参照 [^id]"]
         Mask --> M4[リンク / 画像 / 参照リンク / 自動リンク / パス / 裸の URL]
-        M4 --> Marks[スタイル照合 bold italic strike mark sub sup]
+        M4 --> Tags[MaskInlineHTML 対のインライン HTML タグ、入れ子可]
+        Tags --> Marks[スタイル照合 bold italic strike mark sub sup]
         Marks --> Restore[RestoreLinks がプレースホルダーを復元]
     end
 ```
@@ -104,7 +105,7 @@ graph TB
         Render --> Inline[renderInline / renderLink]
         Inline --> FileLink{fileEndpoint 設定済み?}
         FileLink -->|はい| FileA[md-file-link アンカー]
-        FileLink -->|いいえ| FileText[パスのプレーンテキスト]
+        FileLink -->|いいえ| FileText[パスのプレーンテキスト、コードスパンは code を保持]
         Inline --> TagLink{hashtagEndpoint 設定済み?}
         TagLink -->|はい| TagA[md-hashtag アンカー]
         TagLink -->|いいえ| TagText[#tag のプレーンテキスト]
@@ -138,6 +139,7 @@ graph TB
         Done[成功したラッパーには data-rendered が付き、フォールバックコードを隠す]
     end
     Module[モジュール読み込み] --> URL[currentScript.src または import.meta.url]
+    Module --> Banner[コンソールにプロジェクト情報を出力]
     URL --> CSS[同じディレクトリの parser.css]
 ```
 

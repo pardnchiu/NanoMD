@@ -8,6 +8,8 @@
 |---|---|
 | テキスト、コードスパン、数式、コードブロック | `&` と `<` を実体参照に変換します |
 | 属性（`href`、`src`、`title`、`alt`、`data-*`、言語タグ） | `&`、`<`、`"` を実体参照に変換します |
+| 属性のないインライン HTML タグ（`<sup>...</sup>` など） | タグとして出力し、内容はエスケープします。[HTML タグ](/ja/syntax-inline)を参照してください |
+| 行の途中にあるその他の HTML タグ | テキストとして出力します |
 
 AST は元のテキストを保持し、エスケープは `html()` でのみ行われます。AST を独自にレンダリングするコードは、自分でエスケープする必要があります。
 
@@ -44,7 +46,7 @@ HTML タグで始まる行は、出力前に次のルールで処理されます
 <div onclick="alert(1)">raw HTML (onclick removed)</div>
 <a href="javascript:alert(1)">javascript: href (removed)</a>
 
-[x](javascript:alert(1)) stays text, and <b> in text is escaped
+[x](javascript:alert(1)) stays text, and an unpaired <b> in text is escaped
 </script>
 <script>
   const out = document.getElementById("out");

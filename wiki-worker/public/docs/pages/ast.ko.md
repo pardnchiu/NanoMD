@@ -12,7 +12,7 @@
 | `list` | `ordered`, `start?`, `children: ListItem[]` | `-`, `*`, `1.`. 순서 있는 목록이 1에서 시작하지 않으면 `start`가 설정됩니다 |
 | `table` | `align`, `children: TableRow[]` | GFM 표. 각 `align` 항목은 `left` / `center` / `right` / `null` |
 | `codeBlock` | `lang?`, `value` | ` ``` ` / `~~~` 펜스. 펜스가 닫히지 않으면 `lang`이 없습니다 |
-| `html` | `value` | HTML 태그로 시작하는 줄(원본 텍스트, 출력 시 정제) |
+| `html` | `value` | HTML 태그로 시작하는 줄(원본 텍스트, 출력 시 정제). [인라인 HTML 태그](/ko/syntax-inline)로 파싱되는 줄은 `text`입니다 |
 | `hr` | — | 수평선 |
 | `break` | — | 빈 줄 |
 | `footnotes` | `children: Footnote[]` | 끝에 붙는 각주 섹션 |
@@ -22,7 +22,8 @@
 | `type` | 필드 | 문법 |
 |---|---|---|
 | `text` | `value` | 일반 텍스트 |
-| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | 굵게, 기울임, 취소선, 하이라이트, 아래 첨자, 위 첨자 |
+| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | 굵게, 기울임, 취소선, 하이라이트, 아래 첨자, 위 첨자. Markdown 문법 또는 해당 HTML 태그 |
+| `u`, `ins`, `kbd`, `small` | `children` | `<u>`, `<ins>`, `<kbd>`, `<small>`. HTML 태그로만 쓰며 Markdown 문법은 없습니다 |
 | `code` | `value` | 코드 스팬. 스타일 노드의 `children` 안에 들어갈 수 있습니다 |
 | `math` | `value` | `$...$` |
 | `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | 링크(`http(s)`, `mailto:`, `tel:`, 상대 경로), 이미지, 동영상, 일반 URL, `<https://...>` 자동 링크, 파일 경로, `#tag`. `tag`는 `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag`(`href`에는 `#`를 뺀 태그가 들어갑니다) |

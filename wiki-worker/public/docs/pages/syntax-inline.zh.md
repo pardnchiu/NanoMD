@@ -1,6 +1,6 @@
 # 行內格式
 
-本頁涵蓋粗體、斜體、刪除線、標記、上下標、跳脫字元、行內程式碼與行內數學式。
+本頁涵蓋粗體、斜體、刪除線、標記、上下標、行內 HTML 標籤、跳脫字元、行內程式碼與行內數學式。
 
 ## 樣式
 
@@ -15,6 +15,19 @@
 | `x^2^` | `<sup>` | 內容不可含空白 |
 
 樣式可以包住連結，例如 `**[連結](https://nanomd.pardn.io)**`。
+
+## HTML 標籤
+
+成對的行內 HTML 標籤可與 Markdown 雙向混用：標籤內的 Markdown 會解析，樣式與連結文字也可以包住標籤，例如 `<sup>**2**</sup>`、`**x<sup>2</sup>**`。v2.0.20 之前，這些標籤會顯示為文字，位於行首時則整行保留為 raw HTML。
+
+| 標籤 | 輸出 |
+|---|---|
+| `<b>`、`<strong>` | `<span class="md-bold">` |
+| `<i>`、`<em>` | `<em>` |
+| `<s>`、`<del>` | `<del>` |
+| `<mark>`、`<sub>`、`<sup>`、`<u>`、`<ins>`、`<kbd>`、`<small>` | 相同標籤 |
+
+開始與結束標籤必須在同一行且不帶屬性；不分大小寫，可以巢狀。位於行中時，未成對的標籤、帶屬性的標籤，以及 `<span>`、`<code>` 等其他標籤會輸出為文字。以上表標籤開頭、同一行又含有 `<br>` 以外其他標籤（如 `<a>`）的行，整行維持 raw HTML，見 [raw HTML](/zh/syntax-blocks#raw-html)。
 
 ## 跳脫字元
 
@@ -51,6 +64,28 @@
 <div id="out" class="nanomd"></div>
 <script type="text/markdown" id="md">
 Inline: **bold**, __bold__, *italic*, _italic_, ***bold italic***, ___bold italic___, ~~deleted~~, ==marked==, H~2~O, x^2^, `code`
+</script>
+<script>
+  const out = document.getElementById("out");
+  out.innerHTML = MDParser.Parse(document.getElementById("md").textContent).html();
+  MDParser.Refresh(out);
+</script>
+```
+
+### HTML 標籤
+
+HTML 標籤包住 Markdown、被 Markdown 包住、巢狀，以及維持文字的情況。
+
+```demo
+<div id="out" class="nanomd"></div>
+<script type="text/markdown" id="md">
+Around Markdown: <mark>**bold** and *italic*</mark>, H<sub>**2**</sub>O, <kbd>**Ctrl**</kbd> + <kbd>C</kbd>, <del>$99</del> <ins>**$49**</ins>, <small>a note with `code`</small>
+
+Inside Markdown: **x<sup>2</sup>**, ==H<sub>2</sub>O==, [H<sub>2</sub>O](https://nanomd.pardn.io)
+
+Nested: <b><i>bold italic</i></b>, <mark>a <sup>**b**</sup> c</mark>
+
+Stays text: `<sup>code</sup>`, <span>other tag</span>, <sup>unpaired
 </script>
 <script>
   const out = document.getElementById("out");

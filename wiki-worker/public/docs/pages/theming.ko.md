@@ -50,12 +50,12 @@ NanoMD의 모든 스타일은 `.nanomd` 컨테이너 범위로 한정됩니다. 
 |---|---|
 | `--text`, `--text-color`, `--ink` | 본문 텍스트, alert 텍스트, 굵은 글씨와 표 텍스트 |
 | `--accent` | 링크, blockquote 테두리, 각주 참조 |
-| `--gray`, `--gray-2`, `--gray-3` | 표의 줄무늬 행과 코드 스팬 배경, 테두리, 보조 텍스트 |
+| `--gray`, `--gray-2`, `--gray-3` | 표의 줄무늬 행과 코드 스팬·`<kbd>` 배경, 테두리, 보조 텍스트와 `<small>` |
 | `--code-bg`, `--code-hover` | 코드 블록 배경, hover 배경 |
 | `--code-success`, `--code-error` | 복사 성공 또는 실패 후의 코드 배경 |
 | `--copy-bg` | 복사 버튼 배경 |
 | `--mark` | `==mark==` 배경 |
-| `--alert-note`, `--alert-tip`, `--alert-important`, `--alert-warning`, `--alert-caution` | 다섯 가지 alert의 색상 |
+| `--alert-note`, `--alert-tip`, `--alert-important`, `--alert-warning`, `--alert-caution` | 다섯 가지 alert의 색상. `--alert-tip`은 `<ins>` 밑줄에도 쓰입니다 |
 
 ```demo
 <div id="out" class="nanomd" data-mode="dark" style="--accent:#e11d48;--mark:#f59e0b;padding:16px">
@@ -81,6 +81,7 @@ NanoMD의 모든 스타일은 `.nanomd` 컨테이너 범위로 한정됩니다. 
 | 문단 `md-line` | `.nanomd`의 글꼴 크기를 상속합니다 |
 | `del`, `b`, `strong`, `i`, `em`, `mark` | 부모 요소를 상속합니다 |
 | `sub`, `sup` | 부모 요소 기준 `smaller` |
+| `kbd`, `small` | 부모 요소 기준 `0.8em` |
 
 `.nanomd`는 `text-size-adjust: 100%`도 설정하므로, iOS Safari 같은 모바일 브라우저가 옆으로 스크롤되는 표처럼 화면보다 넓은 블록 안의 텍스트를 확대하지 않습니다. 핀치 줌과 시스템 텍스트 크기는 그대로 적용됩니다.
 
