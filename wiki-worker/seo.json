@@ -11,12 +11,12 @@
       "getting-started": "Install NanoMD from npm or jsDelivr, render Markdown to HTML in the browser or Node.js, and enable optional renderers.",
       "v1-deprecated": "What v2 removed from NanoMD v1 (formerly PDMarkdownKit), how to keep using 1.11.6, the migration path from MDEditor and MDViewer, and v1 vs v2 benchmarks.",
       "vs-marked": "Compare NanoMD vs marked.js side by side: built-in XSS sanitization (no DOMPurify needed), syntax differences, and live parse speed benchmarks in Chrome.",
-      "vs-markdown-it": "Markdown to HTML with NanoMD and markdown-it: one document rendered side by side, syntax and raw HTML differences, and render speed from 4 KB to 40 MB in Node.js.",
+      "vs-markdown-it": "Markdown to HTML in NanoMD and markdown-it: one document side by side, syntax and raw HTML differences, and render speed from 4 KB to 40 MB in Node.js.",
       "architecture": "How NanoMD splits block parsing, inline parsing, post-processing, HTML output and runtime rendering into separate layers.",
       "parsing-pipeline": "The order NanoMD checks block types line by line, how inline masking protects links and math, and how footnotes and reference links resolve.",
       "ast": "Every block and inline node type that Parse() returns, with fields and the Markdown that produces it.",
       "syntax-blocks": "Headings, paragraphs and blank lines, blockquotes with GitHub alerts, horizontal rules and raw HTML lines in NanoMD.",
-      "syntax-inline": "Bold, italic, strikethrough, highlight, subscript, superscript, escapes, code spans and inline math in NanoMD.",
+      "syntax-inline": "Bold, italic, strikethrough, highlight, subscript, superscript, inline HTML tags, escapes, code spans and inline math in NanoMD.",
       "syntax-code": "Fenced code blocks with backticks or tildes, nested fences, and Mermaid, math and Chart.js blocks with code-block fallback.",
       "syntax-links-media": "Inline, reference and relative links, bare URLs, images with size, videos, and YouTube or Vimeo embeds in NanoMD.",
       "syntax-lists-tables": "Unordered, ordered, nested and task lists with tab width control, and GFM tables with column alignment.",
@@ -42,7 +42,7 @@
       "parsing-pipeline": "NanoMD 逐行判斷區塊的順序、行內遮罩如何保護連結與數學式，以及註腳與參照連結如何解析。",
       "ast": "Parse() 回傳的每種區塊與行內節點型別、欄位，以及產生它的 Markdown 語法。",
       "syntax-blocks": "NanoMD 的標題、段落與空行、含 GitHub 提示框的引言、水平線與 raw HTML 行。",
-      "syntax-inline": "NanoMD 的粗體、斜體、刪除線、標記、上下標、跳脫字元、行內程式碼與行內數學式。",
+      "syntax-inline": "NanoMD 的粗體、斜體、刪除線、標記、上下標、行內 HTML 標籤、跳脫字元、行內程式碼與行內數學式。",
       "syntax-code": "以反引號或波浪號圍起的程式碼區塊、巢狀圍欄，以及會退回程式碼區塊的 Mermaid、數學式與 Chart.js。",
       "syntax-links-media": "NanoMD 的行內、參照式與相對路徑連結、裸網址、可指定尺寸的圖片、影片與 YouTube／Vimeo 內嵌。",
       "syntax-lists-tables": "無序、有序、巢狀與任務清單及 tab 寬度設定，以及可對齊欄位的 GFM 表格。",
@@ -68,7 +68,7 @@
       "parsing-pipeline": "NanoMD が行ごとにブロック種別を判定する順序、インラインのマスクでリンクと数式を守る方法、脚注と参照リンクの解決。",
       "ast": "Parse() が返すすべてのブロックノードとインラインノードの型、フィールド、それを生む Markdown 構文。",
       "syntax-blocks": "NanoMD の見出し、段落と空行、GitHub アラート付きの引用、水平線、raw HTML 行。",
-      "syntax-inline": "NanoMD の太字、斜体、取り消し線、ハイライト、下付き・上付き、エスケープ、コードスパン、インライン数式。",
+      "syntax-inline": "NanoMD の太字、斜体、取り消し線、ハイライト、下付き・上付き、インライン HTML タグ、エスケープ、コードスパン、インライン数式。",
       "syntax-code": "バッククォートやチルダのコードブロック、入れ子のフェンス、コードブロックに戻る Mermaid、数式、Chart.js ブロック。",
       "syntax-links-media": "NanoMD のインライン・参照・相対リンク、生の URL、サイズ指定画像、動画、YouTube と Vimeo の埋め込み。",
       "syntax-lists-tables": "順序なし・順序付き・入れ子・タスクリストとタブ幅の設定、列揃えに対応した GFM の表。",
@@ -94,7 +94,7 @@
       "parsing-pipeline": "NanoMD가 줄마다 블록 종류를 판단하는 순서, 인라인 마스킹으로 링크와 수식을 보호하는 방법, 각주와 참조 링크 해석.",
       "ast": "Parse()가 반환하는 모든 블록·인라인 노드 타입과 필드, 그리고 해당 노드를 만드는 Markdown 문법.",
       "syntax-blocks": "NanoMD의 제목, 단락과 빈 줄, GitHub 알림이 있는 인용문, 수평선, raw HTML 줄.",
-      "syntax-inline": "NanoMD의 굵게, 기울임, 취소선, 형광펜, 아래·위 첨자, 이스케이프, 코드 스팬, 인라인 수식.",
+      "syntax-inline": "NanoMD의 굵게, 기울임, 취소선, 형광펜, 아래·위 첨자, 인라인 HTML 태그, 이스케이프, 코드 스팬, 인라인 수식.",
       "syntax-code": "백틱이나 물결표 코드 블록, 중첩 펜스, 코드 블록으로 대체되는 Mermaid·수식·Chart.js 블록.",
       "syntax-links-media": "NanoMD의 인라인·참조·상대 링크, 맨 URL, 크기 지정 이미지, 동영상, YouTube와 Vimeo 임베드.",
       "syntax-lists-tables": "순서 없는·순서 있는·중첩·작업 목록과 탭 너비 설정, 열 정렬을 지원하는 GFM 표.",
@@ -259,8 +259,8 @@
     "en": {
       "getting-started": "How do I turn Markdown into HTML with NanoMD?",
       "v1-deprecated": "Where did the v1 editor go? How do I migrate?",
-      "vs-marked": "NanoMD vs marked.js: Built-in XSS Sanitization & Speed Benchmark",
-      "vs-markdown-it": "NanoMD vs markdown-it: how do they differ, and how fast?",
+      "vs-marked": "NanoMD vs marked: Which Is Safer and Faster?",
+      "vs-markdown-it": "NanoMD or markdown-it: Which Renders Faster?",
       "architecture": "How does NanoMD keep parsing apart from rendering?",
       "parsing-pipeline": "In what order does NanoMD parse Markdown?",
       "ast": "What does the AST from Parse() look like?",
@@ -277,7 +277,7 @@
       "theming": "How do I theme NanoMD? Why won't my CSS vars apply?",
       "security": "Can user-written Markdown inject malicious scripts?",
       "parser-api": "What functions and options does MDParser export?",
-      "chrome-extension": "Chrome Markdown Viewer Extension — Open & Edit Local .md Files Offline",
+      "chrome-extension": "How Do I Open and Edit .md Files in Chrome?",
       "chrome-extension-privacy": "Does the NanoMD extension collect my data?"
     },
     "zh": {
@@ -325,7 +325,7 @@
       "theming": "NanoMD のテーマは？CSS 変数が効かない理由は？",
       "security": "ユーザーの Markdown に悪意あるスクリプトは入る？",
       "parser-api": "MDParser にはどんな関数とオプションがある？",
-      "chrome-extension": "Chrome で .md ファイルを表示・編集する拡張機能（Mermaid・KaTeX 対応）",
+      "chrome-extension": "Chrome で .md ファイルを開いて編集するには？",
       "chrome-extension-privacy": "NanoMD 拡張機能はデータを収集する？"
     },
     "ko": {
@@ -349,7 +349,7 @@
       "theming": "NanoMD 테마는? CSS 변수가 안 먹는 이유는?",
       "security": "사용자 Markdown에 악성 스크립트가 들어갈까?",
       "parser-api": "MDParser에는 어떤 함수와 옵션이 있나?",
-      "chrome-extension": "Chrome 로컬 .md 파일 뷰어・편집 확장 프로그램 (Mermaid・KaTeX 오프라인 지원)",
+      "chrome-extension": "Chrome에서 로컬 .md 파일을 열고 편집하려면?",
       "chrome-extension-privacy": "NanoMD 확장 프로그램은 데이터를 수집하나?"
     }
   }

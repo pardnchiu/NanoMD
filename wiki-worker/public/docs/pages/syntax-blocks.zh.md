@@ -37,6 +37,8 @@
 
 以 HTML 標籤開頭的整行原樣保留為 `html` 節點，輸出時移除危險標籤、事件屬性與 `javascript:` 網址，見 [安全性](/zh/security)。
 
+以 `<mark>`、`<sup>` 等成對行內標籤開頭的行，只要沒有這些行內標籤與 `<br>` 以外的標籤，就會當成一般段落解析，見 [HTML 標籤](/zh/syntax-inline)。raw HTML 行內的 Markdown 不會解析。
+
 raw HTML 內作者寫的換行（`<br>`、`<br/>`、`<br />`）會輸出為 `<br class="md-br">` 並正常顯示；解析器為空行輸出的 `<br>` 則由 `parser.css` 隱藏。v2.0.11 之前兩者都會被隱藏，兩個徽章之間的 `<br>` 不會換行。
 
 ## 範例

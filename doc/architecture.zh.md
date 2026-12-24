@@ -1,6 +1,6 @@
 # NanoMD - 架構
 
-最後更新：2026-10-21
+最後更新：2026-12-24
 
 > 返回 [README](./README.zh.md)
 
@@ -32,7 +32,7 @@ graph TB
         Line[目前行] --> Blank{空行?}
         Blank -->|是| Break[break 節點，連續空行合併]
         Blank -->|否| Code[ParseCodeBlock]
-        Code --> HTML[raw HTML 行]
+        Code --> HTML[raw HTML 行，只含行內標籤者除外]
         HTML --> Table[ParseTableBlock]
         Table --> HR[水平線]
         HR --> Quote[ParseBlockquote 含提示框]
@@ -64,7 +64,8 @@ graph TB
         Mask --> M2[跳脫字元]
         Mask --> M3["註腳引用 [^id]"]
         Mask --> M4[連結／圖片／參照連結／自動連結／路徑／裸網址]
-        M4 --> Marks[樣式比對 粗斜體 刪除 標記 上下標]
+        M4 --> Tags[MaskInlineHTML 成對行內 HTML 標籤，可巢狀]
+        Tags --> Marks[樣式比對 粗斜體 刪除 標記 上下標]
         Marks --> Restore[RestoreLinks 還原佔位符]
     end
 ```
@@ -104,7 +105,7 @@ graph TB
         Render --> Inline[renderInline／renderLink]
         Inline --> FileLink{有 fileEndpoint?}
         FileLink -->|是| FileA[md-file-link 連結]
-        FileLink -->|否| FileText[純文字路徑]
+        FileLink -->|否| FileText[純文字路徑，行內程式碼保留 code]
         Inline --> TagLink{有 hashtagEndpoint?}
         TagLink -->|是| TagA[md-hashtag 連結]
         TagLink -->|否| TagText[純文字 #tag]
@@ -138,6 +139,7 @@ graph TB
         Done[成功者標上 data-rendered，隱藏備用程式碼]
     end
     Module[模組載入] --> URL[currentScript.src 或 import.meta.url]
+    Module --> Banner[在 console 輸出專案資訊]
     URL --> CSS[同目錄 parser.css]
 ```
 

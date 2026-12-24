@@ -1,6 +1,6 @@
 # NanoMD - ドキュメント
 
-最終更新：2026-12-06
+最終更新：2026-12-24
 
 > [README](./README.ja.md) に戻る
 
@@ -57,7 +57,7 @@ npm run build:once
 | オプション | 型 | デフォルト | 説明 |
 |---|---|---|---|
 | `indent` | `number` | `4` | タブの桁幅。入れ子のリストとコードブロックの位置揃えに使われる |
-| `fileEndpoint` | `string` | `""` | ファイルパスをクリックしたときにリクエストする URL。`{filepath}` はエンコードされたパスに置き換えられる（例：`http://localhost:3000/v1/file/open?path={filepath}`）。未設定または `{filepath}` を含まない場合、パスはプレーンテキストとして描画される |
+| `fileEndpoint` | `string` | `""` | ファイルパスをクリックしたときにリクエストする URL。`{filepath}` はエンコードされたパスに置き換えられる（例：`http://localhost:3000/v1/file/open?path={filepath}`）。未設定または `{filepath}` を含まない場合、パスはプレーンテキストとして描画される（インラインコード内のパスは `<code>` を保持する） |
 | `hashtagEndpoint` | `string` | `""` | `#tag` のリンク先。`{tag}` は `#` を除いたエンコード済みのタグに置き換えられる（例：`/tags/{tag}`）。未設定または `{tag}` を含まない場合、`#tag` はプレーンテキストとして描画される |
 | `parseHeading` | `boolean` | `false` | `true` のとき見出しは `<h1 class="md-h1">` 〜 `<h6 class="md-h6">` として描画され、それ以外は `<span class="md-h1">` 〜 `<span class="md-h6">` として描画される。有効になるのは真偽値の `true` のみ |
 | `enable.mermaid` | `boolean` | `false` | Mermaid を読み込み ` ```mermaid ` ブロックを描画する |
@@ -88,7 +88,7 @@ KaTeX は CSS 内でフォントを相対パスで参照するため、セルフ
 | 親要素いっぱいに表示 | `data-fill="1"` はコンテナを絶対配置し、最も近い位置指定された祖先要素いっぱいに広げる |
 | 依存関係ブロック | Mermaid / math / chartjs ブロックは `Refresh` が描画するまで通常のコードブロックのみを表示する。成功するとラッパーに `data-rendered` が付き、代わりに図・数式・チャートを表示する |
 | テーブル | テーブルは内容に合わせた幅になり、セルは `40rem` に達すると折り返す。コンテナより広いテーブルは `md-table-wrap` 内で横スクロールする |
-| フォントサイズ | 見出しは `1.75rem` 〜 `0.875rem`、リスト・引用・アラートは `1rem`、テーブルと脚注セクションは `0.875rem`、インラインコードは `0.875rem`（テーブル内は `0.75rem`）、コードブロックは `0.75rem`。段落は `.nanomd` のフォントサイズを継承し、`del`、`b`、`strong`、`i`、`em`、`mark` は親を継承、`sub` と `sup` は `smaller` を使う |
+| フォントサイズ | 見出しは `1.75rem` 〜 `0.875rem`、リスト・引用・アラートは `1rem`、テーブルと脚注セクションは `0.875rem`、インラインコードは `0.875rem`（テーブル内は `0.75rem`）、コードブロックは `0.75rem`。段落は `.nanomd` のフォントサイズを継承し、`del`、`b`、`strong`、`i`、`em`、`mark` は親を継承、`sub` と `sup` は `smaller` を使う。`kbd` と `small` は `0.8em` |
 | リスト | 入れ子のリストマーカーは深さによって変わる：`ul` は disc、circle、square、`+`、`-`、`>`、`ol` は decimal、upper-alpha、lower-alpha、upper-roman、lower-roman、`>`。タスク項目にはマーカーを表示しない |
 | テーマ変数 | `.nanomd` 上で `--text`、`--accent`、`--code-bg`、`--mark`、`--alert-note` などの CSS 変数を上書きする |
 
@@ -224,7 +224,7 @@ MDParser.OnCopyClick((success, pre) => {
 | `list` | `ordered`, `start?`, `children: ListItem[]` | `-`、`*`、`1.`。`start` は 1 以外から始まる番号付きリストの最初の番号を保持し、`<ol start="N">` として描画される。`ListItem.checked` はタスク項目を示す |
 | `table` | `align`, `children: TableRow[]` | `:---` / `:---:` / `---:` の配置指定付き GFM テーブル |
 | `codeBlock` | `lang?`, `value` | ` ``` ` / `~~~`（3 つ以上、入れ子可）。`mermaid` / `math` / `chartjs` は追加の描画が行われる |
-| `html` | `value` | HTML タグで始まる行 |
+| `html` | `value` | HTML タグで始まる行（インライン HTML タグだけの行を除く） |
 | `hr` | — | `***`、`---`、`___` |
 | `break` | — | 空行。連続する空行は 1 つにまとめられる |
 | `footnotes` | `children: Footnote[]` | 末尾の脚注セクション。最初の参照順に番号付けされる |
@@ -234,7 +234,8 @@ MDParser.OnCopyClick((success, pre) => {
 | `type` | フィールド | 構文 |
 |---|---|---|
 | `text` | `value` | プレーンテキスト |
-| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | `**` / `__`、`*` / `_`、`~~`、`==`、`~x~`、`^x^`。`***` は `em` を包む `b` |
+| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | `**` / `__`、`*` / `_`、`~~`、`==`、`~x~`、`^x^`。`***` は `em` を包む `b`。`<b>` / `<strong>`、`<i>` / `<em>`、`<s>` / `<del>`、`<mark>`、`<sub>`、`<sup>` でも書ける |
+| `u`, `ins`, `kbd`, `small` | `children` | `<u>`、`<ins>`、`<kbd>`、`<small>`。HTML タグのみ |
 | `code` | `value` | 開きと閉じの数が一致する任意の長さのバッククォート列。スタイルの内側にも置ける（例：`` **bold `code`** ``） |
 | `math` | `value` | `$...$` |
 | `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | インラインリンクと参照リンク（`http(s)`、`mailto:`、`tel:`、相対パス。`javascript:` などその他のスキームはテキストのまま）、裸の URL、`<https://...>` 自動リンク（山括弧は描画されない）、ファイルパス、`![]()` の画像と動画、`#tag`。`tag` は `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag`（`href` には `#` を除いたタグが入る） |

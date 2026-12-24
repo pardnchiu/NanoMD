@@ -19,7 +19,7 @@ container.innerHTML = html;
 | Heading | `<span class="md-h1">` to `<span class="md-h6">`; `<h1 class="md-h1">` to `<h6 class="md-h6">` when `parseHeading` is `true` |
 | Blank lines | `<br>`, hidden by `parser.css` |
 | Line breaks inside raw HTML | `<br class="md-br">` (since v2.0.11) |
-| Bold | `<span class="md-bold">`; other inline styles use `<em>`, `<del>`, `<mark>`, `<sub>`, `<sup>` |
+| Bold | `<span class="md-bold">`; other inline styles use `<em>`, `<del>`, `<mark>`, `<sub>`, `<sup>`, `<u>`, `<ins>`, `<kbd>`, `<small>` |
 | Blockquote / alert | `<blockquote class="md-quote">`; alerts add `md-alert md-alert-{tag}` and `md-alert-title` |
 | Lists | `<ul class="md-list">` / `<ol class="md-list">`, with `start="N"` when an ordered list does not start at 1; task items are `<li class="md-task">` |
 | Tables | `<div class="md-table-wrap"><table class="md-table">`; the table sizes to its content and scrolls inside the wrapper when wider |

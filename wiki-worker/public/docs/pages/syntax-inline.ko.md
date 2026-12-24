@@ -1,6 +1,6 @@
 # 인라인 서식
 
-이 페이지에서는 굵게, 기울임, 취소선, 하이라이트, 아래 첨자, 위 첨자, 이스케이프, 코드 스팬, 인라인 수식을 설명합니다.
+이 페이지에서는 굵게, 기울임, 취소선, 하이라이트, 아래 첨자, 위 첨자, 인라인 HTML 태그, 이스케이프, 코드 스팬, 인라인 수식을 설명합니다.
 
 ## 스타일
 
@@ -15,6 +15,19 @@
 | `x^2^` | `<sup>` | 안쪽에 공백 없음 |
 
 스타일은 `**[link](https://nanomd.pardn.io)**`처럼 링크를 감쌀 수 있습니다.
+
+## HTML 태그
+
+짝을 이룬 인라인 HTML 태그는 Markdown과 양방향으로 섞어 쓸 수 있습니다. 태그 안의 Markdown이 파싱되고, 스타일이나 링크 텍스트로 태그를 감쌀 수도 있습니다(예: `<sup>**2**</sup>`, `**x<sup>2</sup>**`). v2.0.20 이전에는 이 태그가 텍스트로 표시되었고, 줄 맨 앞에 있으면 줄 전체가 원시 HTML로 유지되었습니다.
+
+| 태그 | 출력 |
+|---|---|
+| `<b>`, `<strong>` | `<span class="md-bold">` |
+| `<i>`, `<em>` | `<em>` |
+| `<s>`, `<del>` | `<del>` |
+| `<mark>`, `<sub>`, `<sup>`, `<u>`, `<ins>`, `<kbd>`, `<small>` | 같은 태그 |
+
+여는 태그와 닫는 태그는 같은 줄에 있어야 하고 속성이 없어야 합니다. 대소문자는 구분하지 않으며 중첩할 수 있습니다. 줄 중간에서는 짝이 없는 태그, 속성이 있는 태그, `<span>`이나 `<code>` 같은 다른 태그가 텍스트로 출력됩니다. 위 태그로 시작하면서 같은 줄에 `<br>` 이외의 다른 태그(예: `<a>`)가 있으면 줄 전체가 원시 HTML로 유지됩니다. [원시 HTML](/ko/syntax-blocks)을 참고하십시오.
 
 ## 이스케이프
 
@@ -51,6 +64,28 @@
 <div id="out" class="nanomd"></div>
 <script type="text/markdown" id="md">
 Inline: **bold**, __bold__, *italic*, _italic_, ***bold italic***, ___bold italic___, ~~deleted~~, ==marked==, H~2~O, x^2^, `code`
+</script>
+<script>
+  const out = document.getElementById("out");
+  out.innerHTML = MDParser.Parse(document.getElementById("md").textContent).html();
+  MDParser.Refresh(out);
+</script>
+```
+
+### HTML 태그
+
+Markdown을 감싼 태그, Markdown 안의 태그, 중첩, 텍스트로 남는 경우입니다.
+
+```demo
+<div id="out" class="nanomd"></div>
+<script type="text/markdown" id="md">
+Around Markdown: <mark>**bold** and *italic*</mark>, H<sub>**2**</sub>O, <kbd>**Ctrl**</kbd> + <kbd>C</kbd>, <del>$99</del> <ins>**$49**</ins>, <small>a note with `code`</small>
+
+Inside Markdown: **x<sup>2</sup>**, ==H<sub>2</sub>O==, [H<sub>2</sub>O](https://nanomd.pardn.io)
+
+Nested: <b><i>bold italic</i></b>, <mark>a <sup>**b**</sup> c</mark>
+
+Stays text: `<sup>code</sup>`, <span>other tag</span>, <sup>unpaired
 </script>
 <script>
   const out = document.getElementById("out");

@@ -8,6 +8,8 @@
 |---|---|
 | 텍스트, 코드 스팬, 수식, 코드 블록 | `&`와 `<`가 엔티티로 바뀝니다 |
 | 속성(`href`, `src`, `title`, `alt`, `data-*`, 언어 태그) | `&`, `<`, `"`가 엔티티로 바뀝니다 |
+| 속성이 없는 인라인 HTML 태그(예: `<sup>...</sup>`) | 태그로 출력하고 내용은 이스케이프합니다. [HTML 태그](/ko/syntax-inline)를 참고하십시오 |
+| 줄 중간의 다른 HTML 태그 | 텍스트로 출력합니다 |
 
 AST는 원본 텍스트를 유지하며 이스케이프는 `html()`에서만 일어납니다. AST를 직접 렌더링하는 코드는 스스로 이스케이프해야 합니다.
 
@@ -44,7 +46,7 @@ HTML 태그로 시작하는 줄은 출력 전에 다음 규칙을 거칩니다.
 <div onclick="alert(1)">raw HTML (onclick removed)</div>
 <a href="javascript:alert(1)">javascript: href (removed)</a>
 
-[x](javascript:alert(1)) stays text, and <b> in text is escaped
+[x](javascript:alert(1)) stays text, and an unpaired <b> in text is escaped
 </script>
 <script>
   const out = document.getElementById("out");

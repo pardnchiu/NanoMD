@@ -1,6 +1,6 @@
 # NanoMD - Documentation
 
-Last updated: 2026-11-29
+Last updated: 2026-12-24
 
 > Back to [README](../README.md)
 
@@ -57,7 +57,7 @@ npm run build:once
 | Option | Type | Default | Description |
 |---|---|---|---|
 | `indent` | `number` | `4` | Column width of a tab, used for nested lists and code block alignment |
-| `fileEndpoint` | `string` | `""` | URL requested when a file path is clicked; `{filepath}` is replaced with the encoded path (such as `http://localhost:3000/v1/file/open?path={filepath}`); when unset or missing `{filepath}`, paths render as plain text |
+| `fileEndpoint` | `string` | `""` | URL requested when a file path is clicked; `{filepath}` is replaced with the encoded path (such as `http://localhost:3000/v1/file/open?path={filepath}`); when unset or missing `{filepath}`, paths render as plain text (a path in inline code keeps its `<code>`) |
 | `hashtagEndpoint` | `string` | `""` | Link target for `#tag`; `{tag}` is replaced with the encoded tag without `#` (such as `/tags/{tag}`); when unset or missing `{tag}`, `#tag` renders as plain text |
 | `parseHeading` | `boolean` | `false` | When `true`, headings render as `<h1 class="md-h1">` to `<h6 class="md-h6">`; otherwise as `<span class="md-h1">` to `<span class="md-h6">`. Only the boolean `true` enables it |
 | `enable.mermaid` | `boolean` | `false` | Loads Mermaid to render ` ```mermaid ` blocks |
@@ -88,7 +88,7 @@ KaTeX references its fonts by relative path inside the CSS, so when self-hosting
 | Fill parent | `data-fill="1"` positions the container absolutely to fill the nearest positioned ancestor |
 | Dependency blocks | Mermaid / math / chartjs blocks show only the plain code block until `Refresh` renders them; on success the wrapper gets `data-rendered` and shows the diagram, formula or chart instead |
 | Tables | Tables size to their content and a cell wraps once it reaches `40rem`; a table wider than the container scrolls horizontally inside `md-table-wrap` |
-| Font sizes | Headings `1.75rem` to `0.875rem`; lists, blockquotes and alerts `1rem`; tables and the footnote section `0.875rem`; inline code `0.875rem` (`0.75rem` inside tables); code blocks `0.75rem`. Paragraphs inherit the font size of `.nanomd`; `del`, `b`, `strong`, `i`, `em` and `mark` inherit their parent; `sub` and `sup` use `smaller` |
+| Font sizes | Headings `1.75rem` to `0.875rem`; lists, blockquotes and alerts `1rem`; tables and the footnote section `0.875rem`; inline code `0.875rem` (`0.75rem` inside tables); code blocks `0.75rem`. Paragraphs inherit the font size of `.nanomd`; `del`, `b`, `strong`, `i`, `em` and `mark` inherit their parent; `sub` and `sup` use `smaller`; `kbd` and `small` use `0.8em` |
 | Lists | Nested list markers change with depth: `ul` uses disc, circle, square, `+`, `-`, `>`; `ol` uses decimal, upper-alpha, lower-alpha, upper-roman, lower-roman, `>`; task items show no marker |
 | Theme variables | Override CSS variables such as `--text`, `--accent`, `--code-bg`, `--mark` and `--alert-note` on `.nanomd` |
 
@@ -224,7 +224,7 @@ The extension sends no requests of its own and stores no data; see the [privacy 
 | `list` | `ordered`, `start?`, `children: ListItem[]` | `-`, `*`, `1.`; `start` holds the first number of an ordered list not starting at 1 and renders as `<ol start="N">`; `ListItem.checked` marks task items |
 | `table` | `align`, `children: TableRow[]` | GFM tables with `:---` / `:---:` / `---:` alignment |
 | `codeBlock` | `lang?`, `value` | ` ``` ` / `~~~` (3 or more, nestable); `mermaid` / `math` / `chartjs` get extra rendering |
-| `html` | `value` | Lines that start with an HTML tag |
+| `html` | `value` | Lines that start with an HTML tag, unless they hold only inline HTML tags |
 | `hr` | — | `***`, `---`, `___` |
 | `break` | — | Blank lines; consecutive ones merge into one |
 | `footnotes` | `children: Footnote[]` | Footnote section at the end, numbered by first reference |
@@ -234,7 +234,8 @@ The extension sends no requests of its own and stores no data; see the [privacy 
 | `type` | Fields | Syntax |
 |---|---|---|
 | `text` | `value` | Plain text |
-| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | `**` / `__`, `*` / `_`, `~~`, `==`, `~x~`, `^x^`; `***` is `b` wrapping `em` |
+| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | `**` / `__`, `*` / `_`, `~~`, `==`, `~x~`, `^x^`; `***` is `b` wrapping `em`. Also `<b>` / `<strong>`, `<i>` / `<em>`, `<s>` / `<del>`, `<mark>`, `<sub>`, `<sup>` |
+| `u`, `ins`, `kbd`, `small` | `children` | `<u>`, `<ins>`, `<kbd>`, `<small>`; HTML tags only |
 | `code` | `value` | Backtick runs of any length with matching open and close counts; may sit inside styles (such as `` **bold `code`** ``) |
 | `math` | `value` | `$...$` |
 | `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | Inline and reference links (`http(s)`, `mailto:`, `tel:`, relative paths; other schemes such as `javascript:` stay as text), bare URLs, `<https://...>` autolinks (angle brackets are not rendered), file paths, `![]()` images and videos, `#tag`; `tag` is `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag` (`href` holds the tag without `#`) |

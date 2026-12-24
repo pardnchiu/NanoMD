@@ -1,6 +1,6 @@
 # NanoMD - 문서
 
-최종 업데이트: 2026-12-06
+최종 업데이트: 2026-12-24
 
 > [README](./README.ko.md)로 돌아가기
 
@@ -57,7 +57,7 @@ npm run build:once
 | 옵션 | 타입 | 기본값 | 설명 |
 |---|---|---|---|
 | `indent` | `number` | `4` | 탭의 열 너비로, 중첩 목록과 코드 블록 정렬에 사용 |
-| `fileEndpoint` | `string` | `""` | 파일 경로를 클릭했을 때 요청할 URL. `{filepath}`는 인코딩된 경로로 치환됨(예: `http://localhost:3000/v1/file/open?path={filepath}`). 설정하지 않았거나 `{filepath}`가 없으면 경로는 일반 텍스트로 렌더링 |
+| `fileEndpoint` | `string` | `""` | 파일 경로를 클릭했을 때 요청할 URL. `{filepath}`는 인코딩된 경로로 치환됨(예: `http://localhost:3000/v1/file/open?path={filepath}`). 설정하지 않았거나 `{filepath}`가 없으면 경로는 일반 텍스트로 렌더링(인라인 코드 안의 경로는 `<code>` 유지) |
 | `hashtagEndpoint` | `string` | `""` | `#tag`의 링크 대상. `{tag}`는 `#`를 뺀 인코딩된 태그로 치환됨(예: `/tags/{tag}`). 설정하지 않았거나 `{tag}`가 없으면 `#tag`는 일반 텍스트로 렌더링 |
 | `parseHeading` | `boolean` | `false` | `true`이면 제목을 `<h1 class="md-h1">`~`<h6 class="md-h6">`로, 그렇지 않으면 `<span class="md-h1">`~`<span class="md-h6">`로 렌더링. 불리언 `true`일 때만 활성화 |
 | `enable.mermaid` | `boolean` | `false` | Mermaid를 로드해 ` ```mermaid ` 블록을 렌더링 |
@@ -88,7 +88,7 @@ KaTeX는 CSS 안에서 글꼴을 상대 경로로 참조하므로, 직접 호스
 | 부모 채우기 | `data-fill="1"`은 컨테이너를 절대 위치로 배치해 가장 가까운 위치 지정 조상을 가득 채움 |
 | 의존성 블록 | Mermaid / math / chartjs 블록은 `Refresh`가 렌더링하기 전까지 일반 코드 블록만 표시. 성공하면 래퍼에 `data-rendered`가 붙고 대신 다이어그램, 수식, 차트를 표시 |
 | 표 | 표는 내용에 맞춰 크기가 정해지고, 셀은 `40rem`에 도달하면 줄바꿈. 컨테이너보다 넓은 표는 `md-table-wrap` 안에서 가로 스크롤 |
-| 글꼴 크기 | 제목 `1.75rem`~`0.875rem`, 목록·인용·alert `1rem`, 표와 각주 영역 `0.875rem`, 인라인 코드 `0.875rem`(표 안에서는 `0.75rem`), 코드 블록 `0.75rem`. 문단은 `.nanomd`의 글꼴 크기를 상속하고, `del`, `b`, `strong`, `i`, `em`, `mark`는 부모를 상속하며, `sub`와 `sup`은 `smaller`를 사용 |
+| 글꼴 크기 | 제목 `1.75rem`~`0.875rem`, 목록·인용·alert `1rem`, 표와 각주 영역 `0.875rem`, 인라인 코드 `0.875rem`(표 안에서는 `0.75rem`), 코드 블록 `0.75rem`. 문단은 `.nanomd`의 글꼴 크기를 상속하고, `del`, `b`, `strong`, `i`, `em`, `mark`는 부모를 상속하며, `sub`와 `sup`은 `smaller`를 사용. `kbd`와 `small`은 `0.8em` |
 | 목록 | 중첩 목록 마커는 깊이에 따라 바뀜: `ul`은 disc, circle, square, `+`, `-`, `>`, `ol`은 decimal, upper-alpha, lower-alpha, upper-roman, lower-roman, `>`. 작업 항목에는 마커를 표시하지 않음 |
 | 테마 변수 | `.nanomd`에서 `--text`, `--accent`, `--code-bg`, `--mark`, `--alert-note` 같은 CSS 변수를 재정의 |
 
@@ -224,7 +224,7 @@ MDParser.OnCopyClick((success, pre) => {
 | `list` | `ordered`, `start?`, `children: ListItem[]` | `-`, `*`, `1.`. `start`는 1이 아닌 수로 시작하는 순서 목록의 첫 번호를 담고 `<ol start="N">`로 렌더링. `ListItem.checked`는 작업 항목을 표시 |
 | `table` | `align`, `children: TableRow[]` | `:---` / `:---:` / `---:` 정렬을 갖춘 GFM 표 |
 | `codeBlock` | `lang?`, `value` | ` ``` ` / `~~~`(3개 이상, 중첩 가능). `mermaid` / `math` / `chartjs`는 추가 렌더링 |
-| `html` | `value` | HTML 태그로 시작하는 줄 |
+| `html` | `value` | HTML 태그로 시작하는 줄(인라인 HTML 태그만 있는 줄은 제외) |
 | `hr` | — | `***`, `---`, `___` |
 | `break` | — | 빈 줄. 연속된 빈 줄은 하나로 병합 |
 | `footnotes` | `children: Footnote[]` | 끝에 붙는 각주 영역. 첫 참조 순서로 번호 매김 |
@@ -234,7 +234,8 @@ MDParser.OnCopyClick((success, pre) => {
 | `type` | 필드 | 문법 |
 |---|---|---|
 | `text` | `value` | 일반 텍스트 |
-| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | `**` / `__`, `*` / `_`, `~~`, `==`, `~x~`, `^x^`. `***`는 `em`을 감싼 `b` |
+| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | `**` / `__`, `*` / `_`, `~~`, `==`, `~x~`, `^x^`. `***`는 `em`을 감싼 `b`. `<b>` / `<strong>`, `<i>` / `<em>`, `<s>` / `<del>`, `<mark>`, `<sub>`, `<sup>`로도 작성 가능 |
+| `u`, `ins`, `kbd`, `small` | `children` | `<u>`, `<ins>`, `<kbd>`, `<small>`. HTML 태그로만 작성 |
 | `code` | `value` | 여는 개수와 닫는 개수가 일치하는 임의 길이의 백틱 열. 스타일 안에 둘 수 있음(예: `` **bold `code`** ``) |
 | `math` | `value` | `$...$` |
 | `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | 인라인 링크와 참조 링크(`http(s)`, `mailto:`, `tel:`, 상대 경로. `javascript:` 같은 다른 스킴은 텍스트로 남음), 일반 URL, `<https://...>` 자동 링크(꺾쇠괄호는 렌더링하지 않음), 파일 경로, `![]()` 이미지와 동영상, `#tag`. `tag`는 `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag`(`href`에는 `#`를 뺀 태그가 들어감) |

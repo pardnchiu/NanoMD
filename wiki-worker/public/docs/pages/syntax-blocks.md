@@ -37,6 +37,8 @@ When the first line is only `[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or
 
 A whole line that starts with an HTML tag is kept as an `html` node; at output, dangerous tags, event attributes and `javascript:` URLs are removed. See [Security](/security).
 
+A line that starts with a paired inline tag such as `<mark>` or `<sup>` is parsed as a paragraph instead, as long as it contains no tags other than those inline tags and `<br>`; see [HTML Tags](/syntax-inline#html-tags). Markdown inside a raw HTML line is not parsed.
+
 Line breaks written inside raw HTML (`<br>`, `<br/>`, `<br />`) are output as `<br class="md-br">` and stay visible; the bare `<br>` the parser emits for blank lines is hidden by `parser.css`. Before v2.0.11 both were hidden, so a `<br>` between two badges did not break the line.
 
 ## Examples

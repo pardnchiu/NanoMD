@@ -8,6 +8,8 @@
 |---|---|
 | Text, code spans, math, code blocks | `&` and `<` become entities |
 | Attributes (`href`, `src`, `title`, `alt`, `data-*`, language tags) | `&`, `<` and `"` become entities |
+| Inline HTML tags without attributes, such as `<sup>...</sup>` | Output as tags, with their content escaped; see [HTML Tags](/syntax-inline#html-tags) |
+| Other HTML tags in the middle of a line | Output as text |
 
 The AST keeps the original text and escaping happens only in `html()`; code that renders the AST itself must escape on its own.
 
@@ -44,7 +46,7 @@ Event attributes and `javascript:` URLs are stripped from raw HTML lines.
 <div onclick="alert(1)">raw HTML (onclick removed)</div>
 <a href="javascript:alert(1)">javascript: href (removed)</a>
 
-[x](javascript:alert(1)) stays text, and <b> in text is escaped
+[x](javascript:alert(1)) stays text, and an unpaired <b> in text is escaped
 </script>
 <script>
   const out = document.getElementById("out");

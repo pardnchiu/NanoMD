@@ -50,12 +50,12 @@ NanoMD のスタイルはすべて `.nanomd` コンテナにスコープされ�
 |---|---|
 | `--text`、`--text-color`、`--ink` | 本文、アラートのテキスト、太字、表のテキスト |
 | `--accent` | リンク、引用の枠線、脚注の参照 |
-| `--gray`、`--gray-2`、`--gray-3` | 表のストライプ行とコードスパンの背景、枠線、補助テキスト |
+| `--gray`、`--gray-2`、`--gray-3` | 表のストライプ行とコードスパン・`<kbd>` の背景、枠線、補助テキストと `<small>` |
 | `--code-bg`、`--code-hover` | コードブロックの背景、ホバー時の背景 |
 | `--code-success`、`--code-error` | コピー成功時と失敗時のコードの背景 |
 | `--copy-bg` | コピーボタンの背景 |
 | `--mark` | `==mark==` の背景 |
-| `--alert-note`、`--alert-tip`、`--alert-important`、`--alert-warning`、`--alert-caution` | 5 種類のアラートの色 |
+| `--alert-note`、`--alert-tip`、`--alert-important`、`--alert-warning`、`--alert-caution` | 5 種類のアラートの色。`--alert-tip` は `<ins>` の下線にも使われます |
 
 ```demo
 <div id="out" class="nanomd" data-mode="dark" style="--accent:#e11d48;--mark:#f59e0b;padding:16px">
@@ -81,6 +81,7 @@ NanoMD のスタイルはすべて `.nanomd` コンテナにスコープされ�
 | 段落 `md-line` | `.nanomd` のフォントサイズを継承します |
 | `del`、`b`、`strong`、`i`、`em`、`mark` | 親要素を継承します |
 | `sub`、`sup` | 親要素に対して `smaller` |
+| `kbd`、`small` | 親要素に対して `0.8em` |
 
 `.nanomd` は `text-size-adjust: 100%` も設定しているため、iOS Safari などのモバイルブラウザは、横スクロールする表のように画面より広いブロック内のテキストを拡大しません。ピンチズームとシステムの文字サイズは引き続き適用されます。
 

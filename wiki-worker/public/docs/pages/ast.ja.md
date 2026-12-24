@@ -12,7 +12,7 @@
 | `list` | `ordered`、`start?`、`children: ListItem[]` | `-`、`*`、`1.`。番号付きリストが 1 から始まらない場合に `start` が設定されます |
 | `table` | `align`、`children: TableRow[]` | GFM の表。`align` の各要素は `left` / `center` / `right` / `null` |
 | `codeBlock` | `lang?`、`value` | ` ``` ` / `~~~` のフェンス。フェンスが閉じていない場合は `lang` がありません |
-| `html` | `value` | HTML タグで始まる行（元のテキスト。出力時にサニタイズされます） |
+| `html` | `value` | HTML タグで始まる行（元のテキスト。出力時にサニタイズされます）。[インライン HTML タグ](/ja/syntax-inline)として解析される行は `text` になります |
 | `hr` | — | 水平線 |
 | `break` | — | 空行 |
 | `footnotes` | `children: Footnote[]` | 末尾の脚注セクション |
@@ -22,7 +22,8 @@
 | `type` | フィールド | 構文 |
 |---|---|---|
 | `text` | `value` | プレーンテキスト |
-| `b`、`em`、`del`、`mark`、`sub`、`sup` | `children` | 太字、斜体、取り消し線、ハイライト、下付き、上付き |
+| `b`、`em`、`del`、`mark`、`sub`、`sup` | `children` | 太字、斜体、取り消し線、ハイライト、下付き、上付き。Markdown 構文または対応する HTML タグ |
+| `u`、`ins`、`kbd`、`small` | `children` | `<u>`、`<ins>`、`<kbd>`、`<small>`。HTML タグのみで、Markdown 構文はありません |
 | `code` | `value` | コードスパン。スタイルノードの `children` の中に入ることがあります |
 | `math` | `value` | `$...$` |
 | `link` | `href`、`tag?`、`title?`、`width?`、`height?`、`children` | リンク（`http(s)`、`mailto:`、`tel:`、相対パス）、画像、動画、裸の URL、`<https://...>` 自動リンク、ファイルパス、`#tag`。`tag` は `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag`（`href` には `#` を除いたタグが入ります） |

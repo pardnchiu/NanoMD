@@ -12,7 +12,7 @@ The `AST` returned by `Parse()` is an array of `BlockNode`s (it extends `Array`)
 | `list` | `ordered`, `start?`, `children: ListItem[]` | `-`, `*`, `1.`; `start` is set when an ordered list does not start at 1 |
 | `table` | `align`, `children: TableRow[]` | GFM tables; each `align` entry is `left` / `center` / `right` / `null` |
 | `codeBlock` | `lang?`, `value` | ` ``` ` / `~~~` fences; no `lang` when the fence is unclosed |
-| `html` | `value` | Lines that start with an HTML tag (original text, sanitized at output) |
+| `html` | `value` | Lines that start with an HTML tag (original text, sanitized at output); lines that [parse as inline HTML tags](/syntax-inline#html-tags) are `text` |
 | `hr` | — | Horizontal rule |
 | `break` | — | Blank lines |
 | `footnotes` | `children: Footnote[]` | Footnote section at the end |
@@ -22,7 +22,8 @@ The `AST` returned by `Parse()` is an array of `BlockNode`s (it extends `Array`)
 | `type` | Fields | Syntax |
 |---|---|---|
 | `text` | `value` | Plain text |
-| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | Bold, italic, strikethrough, highlight, subscript, superscript |
+| `b`, `em`, `del`, `mark`, `sub`, `sup` | `children` | Bold, italic, strikethrough, highlight, subscript, superscript; Markdown syntax or the matching HTML tag |
+| `u`, `ins`, `kbd`, `small` | `children` | `<u>`, `<ins>`, `<kbd>`, `<small>`; HTML tags only, no Markdown syntax |
 | `code` | `value` | Code span; may sit inside a style node's `children` |
 | `math` | `value` | `$...$` |
 | `link` | `href`, `tag?`, `title?`, `width?`, `height?`, `children` | Links (`http(s)`, `mailto:`, `tel:`, relative paths), images, videos, bare URLs, `<https://...>` autolinks, file paths, `#tag`; `tag` is `image` / `video` / `youtube` / `vimeo` / `file` / `hashtag` (`href` holds the tag without `#`) |

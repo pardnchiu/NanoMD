@@ -1,6 +1,6 @@
 # NanoMD - Architecture
 
-Last updated: 2026-10-21
+Last updated: 2026-12-24
 
 > Back to [README](../README.md)
 
@@ -32,7 +32,7 @@ graph TB
         Line[Current line] --> Blank{Blank?}
         Blank -->|Yes| Break[break node, consecutive blanks merged]
         Blank -->|No| Code[ParseCodeBlock]
-        Code --> HTML[Raw HTML line]
+        Code --> HTML[Raw HTML line, except lines with only inline tags]
         HTML --> Table[ParseTableBlock]
         Table --> HR[Horizontal rule]
         HR --> Quote[ParseBlockquote with alerts]
@@ -64,7 +64,8 @@ graph TB
         Mask --> M2[Escapes]
         Mask --> M3["Footnote refs [^id]"]
         Mask --> M4[Links / images / reference links / autolinks / paths / bare URLs]
-        M4 --> Marks[Style matching bold italic strike mark sub sup]
+        M4 --> Tags[MaskInlineHTML, paired inline HTML tags, nested]
+        Tags --> Marks[Style matching bold italic strike mark sub sup]
         Marks --> Restore[RestoreLinks restores placeholders]
     end
 ```
@@ -104,7 +105,7 @@ graph TB
         Render --> Inline[renderInline / renderLink]
         Inline --> FileLink{fileEndpoint set?}
         FileLink -->|Yes| FileA[md-file-link anchor]
-        FileLink -->|No| FileText[Plain path text]
+        FileLink -->|No| FileText[Plain path text, code spans keep code]
         Inline --> TagLink{hashtagEndpoint set?}
         TagLink -->|Yes| TagA[md-hashtag anchor]
         TagLink -->|No| TagText[Plain #tag text]
@@ -138,6 +139,7 @@ graph TB
         Done[Successful wrappers get data-rendered, hiding the fallback code]
     end
     Module[Module load] --> URL[currentScript.src or import.meta.url]
+    Module --> Banner[Prints project info to the console]
     URL --> CSS[parser.css in the same directory]
 ```
 

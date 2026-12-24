@@ -1,6 +1,6 @@
 # NanoMD - 아키텍처
 
-최종 업데이트: 2026-12-06
+최종 업데이트: 2026-12-24
 
 > [README](./README.ko.md)로 돌아가기
 
@@ -32,7 +32,7 @@ graph TB
         Line[현재 줄] --> Blank{빈 줄?}
         Blank -->|예| Break[break 노드, 연속된 빈 줄은 병합]
         Blank -->|아니요| Code[ParseCodeBlock]
-        Code --> HTML[원시 HTML 줄]
+        Code --> HTML[원시 HTML 줄, 인라인 태그만 있는 줄 제외]
         HTML --> Table[ParseTableBlock]
         Table --> HR[수평선]
         HR --> Quote[ParseBlockquote alert 포함]
@@ -64,7 +64,8 @@ graph TB
         Mask --> M2[이스케이프]
         Mask --> M3["각주 참조 [^id]"]
         Mask --> M4[링크 / 이미지 / 참조 링크 / 자동 링크 / 경로 / 일반 URL]
-        M4 --> Marks[스타일 매칭 bold italic strike mark sub sup]
+        M4 --> Tags[MaskInlineHTML 짝을 이룬 인라인 HTML 태그, 중첩 가능]
+        Tags --> Marks[스타일 매칭 bold italic strike mark sub sup]
         Marks --> Restore[RestoreLinks가 플레이스홀더 복원]
     end
 ```
@@ -104,7 +105,7 @@ graph TB
         Render --> Inline[renderInline / renderLink]
         Inline --> FileLink{fileEndpoint 설정됨?}
         FileLink -->|예| FileA[md-file-link 앵커]
-        FileLink -->|아니요| FileText[경로 일반 텍스트]
+        FileLink -->|아니요| FileText[경로 일반 텍스트, 코드 스팬은 code 유지]
         Inline --> TagLink{hashtagEndpoint 설정됨?}
         TagLink -->|예| TagA[md-hashtag 앵커]
         TagLink -->|아니요| TagText[#tag 일반 텍스트]
@@ -138,6 +139,7 @@ graph TB
         Done[성공한 래퍼에 data-rendered가 붙어 폴백 코드를 숨김]
     end
     Module[모듈 로드] --> URL[currentScript.src 또는 import.meta.url]
+    Module --> Banner[콘솔에 프로젝트 정보 출력]
     URL --> CSS[같은 디렉터리의 parser.css]
 ```
 

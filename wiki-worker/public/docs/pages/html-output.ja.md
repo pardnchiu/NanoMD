@@ -19,7 +19,7 @@ container.innerHTML = html;
 | 見出し | `<span class="md-h1">` から `<span class="md-h6">`。`parseHeading` が `true` の場合は `<h1 class="md-h1">` から `<h6 class="md-h6">` |
 | 空行 | `<br>`。`parser.css` で非表示になります |
 | 生 HTML 内の改行 | `<br class="md-br">`（v2.0.11 以降） |
-| 太字 | `<span class="md-bold">`。その他のインラインスタイルは `<em>`、`<del>`、`<mark>`、`<sub>`、`<sup>` を使います |
+| 太字 | `<span class="md-bold">`。その他のインラインスタイルは `<em>`、`<del>`、`<mark>`、`<sub>`、`<sup>`、`<u>`、`<ins>`、`<kbd>`、`<small>` を使います |
 | 引用 / アラート | `<blockquote class="md-quote">`。アラートには `md-alert md-alert-{tag}` と `md-alert-title` が加わります |
 | リスト | `<ul class="md-list">` / `<ol class="md-list">`。番号付きリストが 1 から始まらない場合は `start="N"` が付きます。タスク項目は `<li class="md-task">` です |
 | 表 | `<div class="md-table-wrap"><table class="md-table">`。表は内容に合わせた幅になり、広い場合はラッパー内でスクロールします |

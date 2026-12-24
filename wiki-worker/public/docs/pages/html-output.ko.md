@@ -19,7 +19,7 @@ container.innerHTML = html;
 | 제목 | `<span class="md-h1">`부터 `<span class="md-h6">`까지. `parseHeading`이 `true`이면 `<h1 class="md-h1">`부터 `<h6 class="md-h6">`까지 |
 | 빈 줄 | `<br>`, `parser.css`로 숨김 |
 | 원시 HTML 안의 줄바꿈 | `<br class="md-br">`(v2.0.11부터) |
-| 굵게 | `<span class="md-bold">`. 다른 인라인 스타일은 `<em>`, `<del>`, `<mark>`, `<sub>`, `<sup>`을 사용합니다 |
+| 굵게 | `<span class="md-bold">`. 다른 인라인 스타일은 `<em>`, `<del>`, `<mark>`, `<sub>`, `<sup>`, `<u>`, `<ins>`, `<kbd>`, `<small>`을 사용합니다 |
 | 인용문 / 알림 | `<blockquote class="md-quote">`. 알림에는 `md-alert md-alert-{tag}`와 `md-alert-title`이 추가됩니다 |
 | 목록 | `<ul class="md-list">` / `<ol class="md-list">`. 순서 있는 목록이 1에서 시작하지 않으면 `start="N"`이 붙고, 작업 항목은 `<li class="md-task">`입니다 |
 | 표 | `<div class="md-table-wrap"><table class="md-table">`. 표는 내용에 맞춰 크기가 정해지고, 더 넓으면 래퍼 안에서 스크롤됩니다 |
