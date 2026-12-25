@@ -11,4 +11,3 @@ static/** linguist-vendored
 *.json linguist-documentation
 
 doc/** linguist-documentation
-wiki-worker/** linguist-documentation
