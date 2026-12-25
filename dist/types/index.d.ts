@@ -12,4 +12,4 @@ export declare const PARSE_OPTIONS: {
 };
 export declare function Init(options?: InitOptions, endpoint?: DependencyEndpoint): Promise<void[]>;
 export declare function Parse(content: string): AST;
-export declare function ParseLines(lines: string[], nested?: boolean): BlockNode[];
+export declare function ParseLines(lines: string[], nested?: boolean, task?: boolean): BlockNode[];

@@ -84,7 +84,7 @@ export function ParseListBlock(lines: string[], i: number): { node: Extract<Bloc
     if (task) {
       itemLines[0] = task[2];
     }
-    const children = ParseLines(itemLines, true);
+    const children = ParseLines(itemLines, true, task !== null);
     items.push(task ? { type: "listItem", checked: task[1] !== " ", children } : { type: "listItem", children });
   }
 
