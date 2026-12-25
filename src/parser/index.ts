@@ -120,7 +120,7 @@ function insertHead(type: "script" | "style", url: string): Promise<void> {
   return load;
 }
 
-export function ParseLines(lines: string[], nested = false): BlockNode[] {
+export function ParseLines(lines: string[], nested = false, task = false): BlockNode[] {
   const domMap: BlockNode[] = [];
   let textLine = -1;
 
@@ -189,7 +189,7 @@ export function ParseLines(lines: string[], nested = false): BlockNode[] {
       continue;
     }
 
-    const list = ParseListBlock(lines, i);
+    const list = task && i === 0 ? null : ParseListBlock(lines, i);
     if (list) {
       domMap.push(list.node);
       i = list.next;

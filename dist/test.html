@@ -633,6 +633,11 @@ const a = 1;
 ## 圖表與數學式
 
 \`\`\`mermaid
+graph TB
+    A[第一行<br/>這是比較長的第二行] -->|連線<br/>文字| B["Parse()<br>AST"]
+\`\`\`
+
+\`\`\`mermaid
 flowchart LR
   A[輸入 Markdown] --> B{是否為區塊?}
   B -->|是| C[parseLines]

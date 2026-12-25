@@ -256,7 +256,7 @@ var MDParser = (() => {
       if (task) {
         itemLines[0] = task[2];
       }
-      const children = ParseLines(itemLines, true);
+      const children = ParseLines(itemLines, true, task !== null);
       items.push(task ? { type: "listItem", checked: task[1] !== " ", children } : { type: "listItem", children });
     }
     const node = { type: "list", ordered: ordered ?? false, children: items };
@@ -1112,7 +1112,7 @@ var MDParser = (() => {
     document.head.appendChild(element);
     return load;
   }
-  function ParseLines(lines, nested = false) {
+  function ParseLines(lines, nested = false, task = false) {
     const domMap = [];
     let textLine = -1;
     let i = 0;
@@ -1169,7 +1169,7 @@ var MDParser = (() => {
         i = linkDef.next;
         continue;
       }
-      const list = ParseListBlock(lines, i);
+      const list = task && i === 0 ? null : ParseListBlock(lines, i);
       if (list) {
         domMap.push(list.node);
         i = list.next;

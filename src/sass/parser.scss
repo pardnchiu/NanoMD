@@ -216,11 +216,11 @@
   margin-top: 0.5rem;
 }
 
-.nanomd br:not(.md-br) {
+.nanomd br:not(.md-br, :where(.mermaid br)) {
   display: none;
 }
 
-.nanomd br:not(.md-br) + * {
+.nanomd br:not(.md-br, :where(.mermaid br)) + * {
   margin-top: 0.5rem;
 }
 
